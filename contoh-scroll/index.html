@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jus Segar Bu Darmi: Contoh Website Efek Scroll</title>
+<!--
+  CONTOH BELAJAR EFEK SCROLL, Pemrograman Multimedia 2 UNU Cirebon
+  Satu file, tanpa library, berjalan tanpa internet.
+  Efek: parallax (LANGKAH 2), buah jatuh dan cairan naik mengikuti scroll (LANGKAH 3 sampai 5),
+  kartu muncul saat terlihat (LANGKAH 6). Usaha ini fiktif.
+-->
+<style>
+  :root{--jeruk:#FF9F1C;--hijau:#2E7D32;--krem:#FFF8EC;--teks:#2B2118;--abu:#7A6A5A}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:var(--krem);overflow-x:hidden}
+  nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(255,248,236,.85);backdrop-filter:blur(8px)}
+  nav b{font-size:1.1rem}
+  nav a{color:var(--teks);text-decoration:none;margin-left:16px;font-size:.92rem}
+  .tombol{display:inline-block;background:var(--hijau);color:#fff;text-decoration:none;border-radius:999px;padding:12px 22px;font-weight:600;transition:transform .2s,box-shadow .2s}
+  .tombol:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(46,125,50,.35)}
+
+  /* Hero dengan lapisan parallax */
+  #hero{position:relative;height:100vh;display:grid;place-items:center;text-align:center;overflow:hidden;background:linear-gradient(180deg,#FFE3B3,#FFF8EC)}
+  #hero > div{padding:0 20px}
+  #hero h1{font-size:clamp(2.2rem,7vw,4.6rem);margin:0;line-height:1.05}
+  #hero p{color:var(--abu);font-size:1.1rem;margin:12px 0 24px}
+  .lapis{position:absolute;will-change:transform;pointer-events:none}
+  .turun{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:var(--abu);font-size:.85rem;animation:goyang 1.6s ease-in-out infinite}
+  @keyframes goyang{50%{transform:translate(-50%,8px)}}
+
+  /* Panggung yang menempel (sticky) selama di-scroll */
+  #proses{height:420vh;position:relative}
+  .panggung{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1100px;margin:0 auto;padding:0 24px}
+  .teks-rasa{position:relative;height:260px}
+  .rasa{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s}
+  .rasa.tampil{opacity:1;transform:none}
+  .rasa small{font-weight:700;letter-spacing:.1em}
+  .rasa h2{font-size:clamp(2rem,5vw,3.4rem);margin:6px 0}
+  .rasa p{color:var(--abu);max-width:380px;line-height:1.6}
+  .rasa .harga{font-size:1.4rem;font-weight:700}
+  #kanvas{width:100%;max-width:440px;height:auto;justify-self:center;overflow:visible}
+  .progres{position:absolute;left:24px;bottom:28px;display:flex;gap:8px}
+  .progres span{width:28px;height:5px;border-radius:9px;background:rgba(0,0,0,.12);transition:background .3s}
+  .progres span.on{background:var(--hijau)}
+
+  /* Menu yang muncul saat terlihat */
+  #menu{max-width:1100px;margin:0 auto;padding:80px 24px}
+  #menu h2{text-align:center;font-size:2rem}
+  .kartu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .kartu{background:#fff;border-radius:18px;padding:22px;box-shadow:0 6px 20px rgba(0,0,0,.06);opacity:0;transform:translateY(40px) scale(.97);transition:opacity .6s,transform .6s}
+  .kartu.muncul{opacity:1;transform:none}
+  .kartu .bulat{width:64px;height:64px;border-radius:50%;margin-bottom:12px}
+  footer{text-align:center;padding:60px 24px;background:#2B2118;color:#FFE3B3}
+  footer p{color:#CDBBA6}
+  @media (max-width:760px){
+    .panggung{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:70px}
+    .teks-rasa{height:190px}.rasa p{font-size:.92rem}
+    #kanvas{max-width:280px}
+    nav a:not(.tombol){display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><b>🍊 Jus Segar Bu Darmi</b><div><a href="#proses">Cara Buat</a><a href="#menu">Menu</a><a class="tombol" href="#pesan" style="padding:8px 16px;margin-left:16px">Pesan</a></div></nav>
+
+<!-- LANGKAH 1. Struktur halaman: hero, panggung proses, menu, footer -->
+<section id="hero">
+  <svg class="lapis" data-cepat="0.5" style="left:6%;top:18%" width="120" height="120" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FF9F1C"/><circle cx="38" cy="38" r="10" fill="#FFD08A"/><path d="M50 10 q12 -12 22 -4 q-10 8 -22 4" fill="#2E7D32"/></svg>
+  <svg class="lapis" data-cepat="0.9" style="right:8%;top:24%" width="90" height="90" viewBox="0 0 100 100"><path d="M50 20 C20 20 18 60 50 88 C82 60 80 20 50 20Z" fill="#E63946"/><path d="M38 14 h24 l-12 10z" fill="#2E7D32"/></svg>
+  <svg class="lapis" data-cepat="0.3" style="left:18%;bottom:14%" width="70" height="70" viewBox="0 0 100 100"><ellipse cx="50" cy="55" rx="34" ry="40" fill="#FFC300"/></svg>
+  <svg class="lapis" data-cepat="1.2" style="right:20%;bottom:18%" width="60" height="60" viewBox="0 0 100 100"><path d="M10 60 Q50 0 90 60 Q50 40 10 60Z" fill="#43A047"/></svg>
+  <div>
+    <h1>Segar dari<br>Buah Asli</h1>
+    <p>Diperas saat dipesan. Tanpa pemanis buatan.</p>
+    <a class="tombol" href="#proses">Lihat cara kami membuatnya</a>
+  </div>
+  <div class="turun">Scroll ke bawah ↓</div>
+</section>
+
+<section id="proses">
+  <div class="panggung">
+    <div class="teks-rasa">
+      <div class="rasa" data-i="0"><small style="color:#E07A00">RASA 1</small><h2>Jus Jeruk</h2><p>Jeruk peras segar, asam manisnya pas untuk siang yang panas.</p><div class="harga">Rp 10.000</div></div>
+      <div class="rasa" data-i="1"><small style="color:#C1121F">RASA 2</small><h2>Jus Stroberi</h2><p>Stroberi pilihan diblender dengan susu, lembut dan wangi.</p><div class="harga">Rp 13.000</div></div>
+      <div class="rasa" data-i="2"><small style="color:#B08900">RASA 3</small><h2>Jus Mangga</h2><p>Mangga harum manis yang kental, favorit pelanggan.</p><div class="harga">Rp 12.000</div></div>
+    </div>
+    <!-- LANGKAH 3. Gelas, cairan, dan buah digambar dengan SVG -->
+    <svg id="kanvas" viewBox="0 0 300 420" aria-label="Animasi buah jatuh ke gelas dan jus terisi">
+      <defs><clipPath id="dalamGelas"><path d="M70 120 L230 120 L210 400 L90 400 Z"/></clipPath></defs>
+      <ellipse cx="150" cy="408" rx="90" ry="10" fill="rgba(0,0,0,.08)"/>
+      <g clip-path="url(#dalamGelas)">
+        <path id="cairan" fill="#FF9F1C"/>
+        <g id="gelembung"></g>
+      </g>
+      <path d="M70 120 L230 120 L210 400 L90 400 Z" fill="rgba(255,255,255,.25)" stroke="#5A4A3A" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M86 140 L100 380" stroke="rgba(255,255,255,.7)" stroke-width="8" stroke-linecap="round"/>
+      <g id="buahJatuh"></g>
+      <g id="cipratan"></g>
+    </svg>
+    <div class="progres"><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<section id="menu">
+  <h2>Menu Lainnya</h2>
+  <div class="kartu-grid">
+    <div class="kartu"><div class="bulat" style="background:#7CB342"></div><h3>Jus Alpukat</h3><p>Kental dengan cokelat. Rp 14.000</p></div>
+    <div class="kartu"><div class="bulat" style="background:#E91E63"></div><h3>Jus Buah Naga</h3><p>Warna cantik, kaya serat. Rp 13.000</p></div>
+    <div class="kartu"><div class="bulat" style="background:#FFB300"></div><h3>Jus Nanas</h3><p>Segar dengan sedikit mint. Rp 11.000</p></div>
+    <div class="kartu"><div class="bulat" style="background:#8D6E63"></div><h3>Jus Sirsak</h3><p>Asam lembut, menyegarkan. Rp 12.000</p></div>
+  </div>
+</section>
+<footer id="pesan"><h2>Pesan Sekarang</h2><p>Jl. Contoh No. 1, Cirebon. Buka setiap hari 08.00 sampai 21.00.</p><a class="tombol" href="#hero">Kembali ke atas</a></footer>
+
+<script>
+// LANGKAH 2. Parallax: setiap lapisan bergerak dengan kecepatan berbeda saat di-scroll
+const lapisan = document.querySelectorAll(".lapis");
+
+// Data tiap rasa: warna cairan dan bentuk buah yang jatuh
+const RASA = [
+  { warna: "#FF9F1C", buah: '<circle r="22" fill="#FF9F1C"/><circle cx="-7" cy="-7" r="6" fill="#FFD08A"/>' },
+  { warna: "#E63946", buah: '<path d="M0 -20 C-22 -20 -22 6 0 24 C22 6 22 -20 0 -20Z" fill="#E63946"/><path d="M-8 -24 h16 l-8 7z" fill="#2E7D32"/>' },
+  { warna: "#FFC300", buah: '<ellipse rx="20" ry="25" fill="#FFC300"/><ellipse cx="-6" cy="-8" rx="5" ry="7" fill="#FFE38A"/>' }
+];
+const cairan = document.getElementById("cairan");
+const buahJatuh = document.getElementById("buahJatuh");
+const cipratan = document.getElementById("cipratan");
+const gelembung = document.getElementById("gelembung");
+const proses = document.getElementById("proses");
+const teksRasa = document.querySelectorAll(".rasa");
+const titik = document.querySelectorAll(".progres span");
+
+// Buat 3 buah dan 8 tetes cipratan sekali saja, lalu hanya digeser posisinya
+for (let i = 0; i < 3; i++) buahJatuh.insertAdjacentHTML("beforeend", '<g class="buah"></g>');
+for (let i = 0; i < 8; i++) cipratan.insertAdjacentHTML("beforeend", '<circle r="5"/>');
+for (let i = 0; i < 10; i++) gelembung.insertAdjacentHTML("beforeend", `<circle r="${2 + Math.random() * 3}" cx="${100 + Math.random() * 100}" fill="rgba(255,255,255,.5)"/>`);
+const buah = buahJatuh.querySelectorAll(".buah"), tetes = cipratan.querySelectorAll("circle"), bulir = gelembung.querySelectorAll("circle");
+
+const batas = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const halus = x => x * x * (3 - 2 * x); // easing: pelan di awal dan akhir
+
+// LANGKAH 4. Hitung kemajuan scroll di bagian proses: 0 saat mulai, 1 saat selesai
+function kemajuan() {
+  const r = proses.getBoundingClientRect();
+  return batas(-r.top / (r.height - innerHeight));
+}
+
+let rasaAktif = -1;
+function gambar(waktu) {
+  const y = scrollY;
+  lapisan.forEach(l => { l.style.transform = `translateY(${y * l.dataset.cepat}px) rotate(${y * l.dataset.cepat * 0.1}deg)`; });
+
+  const p = kemajuan();
+  const i = Math.min(2, Math.floor(p * 3));          // rasa ke berapa (0, 1, 2)
+  const s = p * 3 - i;                                 // kemajuan di dalam rasa itu (0 sampai 1)
+  const rasa = RASA[i];
+
+  // Ganti teks dan bentuk buah saat pindah rasa
+  if (i !== rasaAktif) {
+    rasaAktif = i;
+    teksRasa.forEach((t, k) => t.classList.toggle("tampil", k === i));
+    titik.forEach((t, k) => t.classList.toggle("on", k <= i));
+    buah.forEach(b => b.innerHTML = rasa.buah);
+    tetes.forEach(t => t.setAttribute("fill", rasa.warna));
+    cairan.setAttribute("fill", rasa.warna);
+  }
+
+  // LANGKAH 5. Buah jatuh satu per satu, cipratan saat menyentuh cairan, cairan naik
+  const tinggi = 0.08 + 0.82 * halus(batas((s - 0.15) / 0.65)); // 0 = kosong, 1 = penuh
+  const permukaan = 400 - tinggi * 280;
+  buah.forEach((b, k) => {
+    const mulai = 0.05 + k * 0.18, t = batas((s - mulai) / 0.22);
+    const yy = -80 + (permukaan + 10 + 80) * t * t;      // t kuadrat: makin lama makin cepat, seperti gravitasi
+    const xx = 150 + (k - 1) * 30;
+    b.setAttribute("transform", `translate(${xx} ${yy}) rotate(${t * 220 * (k % 2 ? -1 : 1)}) scale(${t >= 1 || t <= 0 ? 0 : 1})`);
+  });
+  const ciprat = batas((s - 0.27) / 0.25);
+  tetes.forEach((t, k) => {
+    const sudut = Math.PI + (k / 7) * Math.PI, jarak = 70 * ciprat;
+    t.setAttribute("cx", 150 + Math.cos(sudut) * jarak);
+    t.setAttribute("cy", permukaan + Math.sin(sudut) * jarak * 0.9 + 60 * ciprat * ciprat);
+    t.setAttribute("opacity", ciprat > 0 ? 1 - ciprat : 0);
+  });
+
+  // Permukaan cairan bergelombang: gelombang sinus yang bergeser terhadap waktu
+  let d = `M60 ${permukaan}`;
+  for (let x = 60; x <= 240; x += 10) d += ` L${x} ${permukaan + Math.sin(x / 18 + waktu / 300) * 4 * (0.4 + ciprat)}`;
+  cairan.setAttribute("d", d + " L240 420 L60 420 Z");
+  bulir.forEach((b, k) => {
+    const naik = (waktu / 25 + k * 40) % 280;
+    b.setAttribute("cy", 400 - naik); b.setAttribute("opacity", 400 - naik > permukaan + 6 ? 0.7 : 0);
+  });
+
+  requestAnimationFrame(gambar);
+}
+requestAnimationFrame(gambar);
+
+// LANGKAH 6. Kartu menu muncul saat masuk layar (IntersectionObserver)
+const pengamat = new IntersectionObserver(entri => entri.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("muncul"); pengamat.unobserve(e.target); }
+}), { threshold: 0.2 });
+document.querySelectorAll(".kartu").forEach((k, n) => { k.style.transitionDelay = n * 0.1 + "s"; pengamat.observe(k); });
+</script>
+</body>
+</html>
