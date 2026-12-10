@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeri Media Kedai Kopi Mbah Darmo</title>
+<style>
+  :root{--utama:#007A38;--muda:#E6F4EC;--aksen:#F2B705;--teks:#1F2A24;--abu:#5B6B62}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:#F7FAF8;line-height:1.6}
+  header{background:var(--utama);color:#fff;padding:32px 20px;text-align:center}
+  header h1{margin:0;font-size:1.7rem}
+  header p{margin:6px 0 0;opacity:.9}
+  main{max-width:960px;margin:0 auto;padding:8px 16px 40px}
+  section{background:#fff;border:1px solid #D6E6DC;border-radius:14px;padding:20px;margin-top:20px}
+  h2{margin:0 0 4px;color:var(--utama);font-size:1.25rem}
+  .ket{color:var(--abu);margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  figure{margin:0;background:var(--muda);border-radius:12px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+  figure:hover{transform:translateY(-6px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+  figure img{width:100%;height:auto;display:block}
+  figcaption{padding:10px 12px;font-size:.92rem}
+  audio,video{width:100%;border-radius:10px}
+  .tombol{display:inline-block;background:var(--utama);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:1rem;cursor:pointer;transition:transform .15s ease,background .25s ease}
+  .tombol:hover{background:#005C2A;transform:scale(1.06)}
+  .tombol:active{transform:scale(.94)}
+  .tombol.suka{background:var(--aksen);color:var(--teks)}
+  .hati{display:inline-block;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+  .suka .hati{transform:scale(1.5)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{border:1px solid #D6E6DC;padding:8px;text-align:left;vertical-align:top}
+  th{background:var(--muda)}
+  footer{text-align:center;color:var(--abu);font-size:.85rem;margin-top:28px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Galeri Media Kedai Kopi Mbah Darmo</h1>
+  <p>Contoh Mahasiswa, NIM 2023000000, Tema: usaha keluarga</p>
+</header>
+<main>
+
+  <section id="kompresi">
+    <h2>1. Gambar dan Kompresi</h2>
+    <p class="ket">Foto menu dikompres dari JPG 2400 x 1800 menjadi WebP 1080 piksel dengan notebook pertemuan 3.</p>
+    <div class="grid">
+      <figure>
+        <img src="media/kopi-hitam.webp" alt="Ilustrasi cangkir hitam berisi kopi hitam" loading="lazy">
+        <figcaption>Kopi hitam. Sebelum: 477 KB (JPG). Sesudah: 6 KB (WebP).</figcaption>
+      </figure>
+      <figure>
+        <img src="media/kopi-susu.webp" alt="Ilustrasi cangkir putih berisi kopi susu" loading="lazy">
+        <figcaption>Kopi susu. Sebelum: 473 KB (JPG). Sesudah: 5 KB (WebP).</figcaption>
+      </figure>
+      <figure>
+        <img src="media/kue.webp" alt="Ilustrasi kotak hijau kemasan kue" loading="lazy">
+        <figcaption>Kue. Sebelum: 474 KB (JPG). Sesudah: 6 KB (WebP).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="filter">
+    <h2>2. Filter dan Watermark</h2>
+    <p class="ket">Dua foto diberi filter berbeda dan watermark nama kedai dengan notebook pertemuan 4.</p>
+    <div class="grid">
+      <figure>
+        <img src="media/oleh-oleh-hangat.webp" alt="Ilustrasi kotak oleh-oleh oranye dengan watermark Kedai Mbah Darmo" loading="lazy">
+        <figcaption>Filter: warna lebih hangat dan kontras. Watermark: Kedai Mbah Darmo.</figcaption>
+      </figure>
+      <figure>
+        <img src="media/teh-botol-klasik.webp" alt="Ilustrasi botol teh bernuansa sepia dengan watermark Kedai Mbah Darmo" loading="lazy">
+        <figcaption>Filter: sepia klasik. Watermark: Kedai Mbah Darmo.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="suara">
+    <h2>3. Suara</h2>
+    <p class="ket">Contoh ini memakai jingle pendek. Pada tugas Anda, isi dengan narasi promosi 20 sampai 30 detik, suara sendiri atau suara AI.</p>
+    <audio controls src="media/jingle.mp3"></audio>
+  </section>
+
+  <section id="video">
+    <h2>4. Video</h2>
+    <p class="ket">Video promosi 12 detik, 720p, dibuat dari 4 foto menu dengan notebook pertemuan 6.</p>
+    <video controls preload="metadata" src="media/promo.mp4#t=0.5"></video>
+  </section>
+
+  <section id="interaksi">
+    <h2>5. Micro-interaction</h2>
+    <p class="ket">Arahkan kursor ke foto untuk melihat kartu terangkat, atau klik tombol Suka.</p>
+    <button class="tombol" id="tombolSuka" type="button"><span class="hati">♥</span> Suka (<span id="jumlahSuka">0</span>)</button>
+  </section>
+
+  <section id="alt-text">
+    <h2>6. Alt Text dan Caption dari AI</h2>
+    <p class="ket">Alt text dibuat dengan Gemini memakai notebook pertemuan 7, lalu dikoreksi sendiri. Baris ketiga dikoreksi karena AI menyebut kotak hadiah, padahal itu kemasan kue.</p>
+    <table>
+      <thead><tr><th>Gambar</th><th>Alt text</th><th>Caption</th></tr></thead>
+      <tbody>
+        <tr><td>kopi-hitam.webp</td><td>Ilustrasi cangkir hitam berisi kopi hitam</td><td>Kopi tubruk racikan Mbah Darmo, pahitnya pas.</td></tr>
+        <tr><td>kopi-susu.webp</td><td>Ilustrasi cangkir putih berisi kopi susu</td><td>Kopi susu gula aren, favorit pelanggan sore hari.</td></tr>
+        <tr><td>kue.webp</td><td>Ilustrasi kotak hijau kemasan kue</td><td>Kue basah buatan sendiri dalam kemasan hijau khas kedai.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="alat">
+    <h2>Alat dan Bantuan AI</h2>
+    <ul>
+        <li>Kompresi dan filter gambar: notebook pertemuan 3 dan 4 di Google Colab</li>
+        <li>Audio: jingle dibuat dengan notebook pertemuan 5</li>
+        <li>Video: notebook pertemuan 6</li>
+        <li>Alt text dan caption: Gemini lewat notebook pertemuan 7, dikoreksi sendiri</li>
+        <li>Halaman HTML: template UTS dari dosen, teks dan media saya ganti, warna diubah dengan bantuan AI</li>
+    </ul>
+  </section>
+  <footer>Contoh halaman UTS Pemrograman Multimedia 2. Kedai Kopi Mbah Darmo adalah usaha fiktif.</footer>
+</main>
+<script>
+  // Micro-interaction: tombol Suka berganti warna dan ikon membesar saat diklik
+  const tombol = document.getElementById("tombolSuka");
+  if (tombol) {
+    let jumlah = 0;
+    tombol.addEventListener("click", function () {
+      jumlah = jumlah + 1;
+      tombol.classList.toggle("suka");
+      document.getElementById("jumlahSuka").textContent = jumlah;
+    });
+  }
+</script>
+</body>
+</html>
