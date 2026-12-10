@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T1 Micro-interaction</title>
+<!--
+  TEMPLATE TUGAS T1 - PEMROGRAMAN MULTIMEDIA 2 (BTI318) - UNU CIREBON
+  Nama / NIM        : (isi)
+  Klien             : (isi nama UMKM, madrasah, pesantren, atau organisasi)
+  Versi             : Mandiri / Kelompok (coret salah satu)
+
+  CARA PAKAI
+  1. Ganti nama klien, warna, dan teks sesuai klien Anda.
+  2. Ubah SENDIRI angka di bagian "PANEL PENGATURAN ANIMASI" (durasi dan kurva easing).
+     Catat nilai awal dan nilai akhir Anda untuk analisis.
+  3. Boleh minta bantuan AI (Gemini, ChatGPT, Claude) untuk menambah atau mengubah kode,
+     tetapi catat prompt-nya di AI usage log.
+  4. Buka file ini di browser (double-click) atau paste ke CodePen untuk mengetesnya.
+-->
+<style>
+/* ================= PANEL PENGATURAN ANIMASI =================
+   Bagian inilah yang wajib Anda ubah dan jelaskan di analisis. */
+:root{
+  --warna-utama: #007A38;   /* ganti dengan warna klien */
+  --warna-aksen: #F2B705;
+  --durasi-tombol: 180ms;   /* timing tombol: coba 120ms sampai 300ms */
+  --easing-tombol: cubic-bezier(.34,1.56,.64,1);   /* overshoot = follow through */
+  --durasi-card: 450ms;    /* timing card muncul */
+  --easing-card: cubic-bezier(.2,.8,.2,1);        /* ease-out */
+  --jeda-antar-card: 90ms; /* staging: card muncul satu per satu */
+  --durasi-loading: 900ms;  /* satu siklus loading */
+}
+/* ============================================================ */
+
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 system-ui,sans-serif;color:#1F2933;background:#fff}
+header{background:var(--warna-utama);color:#fff;padding:40px 16px;text-align:center}
+header h1{margin:0 0 8px;font-size:32px}
+main{max-width:900px;margin:0 auto;padding:24px 16px}
+h2{color:var(--warna-utama)}
+
+/* 1. TOMBOL (state: normal, hover, ditekan) */
+.tombol{background:var(--warna-utama);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-size:17px;cursor:pointer;
+  transition:transform var(--durasi-tombol) var(--easing-tombol), box-shadow var(--durasi-tombol) ease-out}
+.tombol:hover{transform:translateY(-3px);box-shadow:0 10px 18px rgba(0,0,0,.18)}
+.tombol:active{transform:scale(.94)}
+.tombol:focus-visible{outline:3px solid var(--warna-aksen);outline-offset:3px}
+
+/* 2. CARD MENU MUNCUL */
+.daftar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.card{background:#EEF8F1;border-radius:14px;padding:16px;animation:muncul var(--durasi-card) var(--easing-card) both}
+.card:nth-child(2){animation-delay:var(--jeda-antar-card)}
+.card:nth-child(3){animation-delay:calc(var(--jeda-antar-card)*2)}
+@keyframes muncul{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* 3. INDIKATOR LOADING */
+.loading{display:flex;gap:8px;justify-content:center;margin:20px 0}
+.loading span{width:14px;height:14px;border-radius:50%;background:var(--warna-utama);animation:denyut var(--durasi-loading) ease-in-out infinite}
+.loading span:nth-child(2){animation-delay:calc(var(--durasi-loading)/6)}
+.loading span:nth-child(3){animation-delay:calc(var(--durasi-loading)/3)}
+@keyframes denyut{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1.15);opacity:1}}
+
+/* AKSESIBILITAS: hormati pengguna yang mengaktifkan pengurangan gerak */
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nama Klien Anda</h1>
+  <p>Satu kalimat tentang klien</p>
+  <button class="tombol">Pesan Sekarang</button>
+</header>
+<main>
+  <h2>Menu atau Layanan</h2>
+  <div class="daftar">
+    <div class="card"><b>Produk 1</b><p>Deskripsi singkat</p></div>
+    <div class="card"><b>Produk 2</b><p>Deskripsi singkat</p></div>
+    <div class="card"><b>Produk 3</b><p>Deskripsi singkat</p></div>
+  </div>
+  <h2>Sedang Memuat</h2>
+  <div class="loading" aria-label="Memuat"><span></span><span></span><span></span></div>
+
+  <!-- VERSI KELOMPOK: tambahkan 2 micro-interaction lagi (misalnya tombol like, menu hamburger,
+       notifikasi muncul) dan 1 ilustrasi interaktif (SVG, Lottie, atau Rive) yang bereaksi saat diklik. -->
+</main>
+</body>
+</html>

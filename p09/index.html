@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Prompt dan Rules File</title><style>
+:root{--g:#007A38;--y:#F2B705;--l:#DBF1E0;--l2:#EEF8F1;--d:#1F2933;--gr:#5B6B77;--r:#B3261E}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--d);background:#fff;line-height:1.5}
+header{background:var(--g);color:#fff;padding:22px 20px}header h1{margin:0;font-family:Poppins,Inter,sans-serif;font-size:26px}header p{margin:4px 0 0;color:var(--l)}
+main{max-width:980px;margin:0 auto;padding:10px 18px 60px}
+h2{font-family:Poppins,Inter,sans-serif;color:var(--g);margin:34px 0 6px;font-size:21px}
+.card{background:var(--l2);border-radius:12px;padding:16px 18px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+label{font-weight:600;font-size:14px}
+button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:14px}
+button.alt{background:#fff;color:var(--g);border:2px solid var(--g)}button.on{background:var(--y);color:var(--d);border-color:var(--y)}
+select,input[type=number],input[type=text],input[type=url],textarea{padding:7px;border:1px solid #b9c8bf;border-radius:8px;font-size:14px;font-family:inherit;background:#fff}
+textarea{width:100%;min-height:80px}
+pre.p{background:#2B3743;color:#fff;padding:14px;border-radius:10px;overflow:auto;font-size:13px;margin:10px 0 0;white-space:pre-wrap;font-family:Consolas,monospace}
+.big{font-family:Poppins,Inter,sans-serif;font-size:24px;font-weight:700;color:var(--g)}
+.note{font-size:13px;color:var(--gr)}
+.ok{color:var(--g);font-weight:700}.bad{color:var(--r);font-weight:700}.warn{color:#9A6B00;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}th,td{border:1px solid #cfe0d4;padding:6px 8px;vertical-align:top;text-align:left}th{background:var(--g);color:#fff}
+.chk label{display:block;font-weight:500;margin:6px 0}
+.pill{display:inline-block;background:var(--y);color:var(--d);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700}
+.bar{height:12px;background:#dfe7e2;border-radius:6px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--g)}
+</style></head><body>
+<header><h1>Lab Prompt dan Rules File</h1><p>Pemrograman Multimedia 2 (BTI318), Pertemuan 9. Berjalan di browser tanpa internet. Hasil pemeriksaan di sini adalah pola sederhana, bukan penilaian AI.</p></header>
+<main>
+
+<h2>1. Cek Prompt: Sudah PKTBFC?</h2>
+<p>Tempel prompt Anda. Pemeriksa mencari enam komponen: <b>P</b>eran, <b>K</b>onteks, <b>T</b>ugas, <b>B</b>atasan, <b>F</b>ormat, <b>C</b>ontoh. Ini pemeriksaan pola kata sederhana, bukan penilaian AI.</p>
+<div class="card">
+<div class="row"><button class="alt on" data-c="0">Prompt buruk</button><button class="alt" data-c="1">Prompt sedang</button><button class="alt" data-c="2">Prompt PKTBFC</button></div>
+<textarea id="cek" style="margin-top:10px;min-height:110px"></textarea>
+<div class="row" style="margin-top:10px"><div style="flex:1"><div class="bar"><i id="cekbar" style="width:0"></i></div></div><span class="big" id="cekskor">0/6</span></div>
+<div class="grid" id="cekhasil" style="margin-top:10px"></div>
+</div>
+
+<h2>2. Penyusun Prompt PKTBFC</h2>
+<p>Isi enam kotak. Prompt tersusun otomatis dan siap disalin ke Gemini, ChatGPT, atau Claude.</p>
+<div class="card">
+<div class="grid">
+<label>Peran<br><input type="text" id="b_p" value="Kamu web developer senior yang sabar menjelaskan" style="width:100%"></label>
+<label>Konteks<br><input type="text" id="b_k" value="Saya mahasiswa membuat microsite untuk UMKM kopi di Cirebon, pengunjung mayoritas memakai HP" style="width:100%"></label>
+<label>Tugas<br><input type="text" id="b_t" value="Buat struktur HTML halaman utama: hero, menu, galeri, lokasi" style="width:100%"></label>
+<label>Batasan<br><input type="text" id="b_b" value="Tanpa framework, maksimal 120 baris, bahasa UI Indonesia" style="width:100%"></label>
+<label>Format keluaran<br><input type="text" id="b_f" value="Satu blok kode, lalu penjelasan 5 poin" style="width:100%"></label>
+<label>Contoh<br><input type="text" id="b_c" value="Bagian hero seperti: judul besar, satu kalimat ajakan, tombol Pesan via WhatsApp" style="width:100%"></label>
+</div>
+<div class="row" style="margin-top:10px">
+<label><input type="checkbox" id="b_flip"> Tambah flipped interaction (AI bertanya dulu)</label>
+<label><input type="checkbox" id="b_refl"> Tambah reflection (AI memeriksa jawabannya)</label>
+</div>
+<pre class="p" id="b_out"></pre>
+<div class="row" style="margin-top:10px"><button onclick="copyText('b_out','b_msg')">Salin prompt</button><span class="note" id="b_msg"></span></div>
+</div>
+
+<h2>3. Katalog Pola Prompt</h2>
+<p>Pola dari White dkk. (2023) yang paling sering berguna di proyek multimedia. Klik untuk melihat contoh.</p>
+<div class="card">
+<div class="row" id="polabtn"></div>
+<div id="polaisi" style="margin-top:10px"></div>
+</div>
+
+<h2>4. Tabel Uji Lintas AI</h2>
+<p>Kirim prompt yang sama ke dua atau tiga AI. Beri skor 1 sampai 5 untuk tiap kriteria, lalu unduh CSV untuk Tugas T4.</p>
+<div class="card">
+<div class="row"><label>Prompt yang diuji <input type="text" id="u_prompt" value="P03 Struktur HTML hero" style="width:260px"></label>
+<label>AI 1 <input type="text" class="ai" value="Gemini" style="width:110px"></label>
+<label>AI 2 <input type="text" class="ai" value="ChatGPT" style="width:110px"></label>
+<label>AI 3 <input type="text" class="ai" value="Claude" style="width:110px"></label></div>
+<table style="margin-top:10px" id="u_tab"><thead><tr><th>Kriteria</th><th id="h0">Gemini</th><th id="h1">ChatGPT</th><th id="h2">Claude</th></tr></thead><tbody></tbody>
+<tfoot><tr><th>Total</th><th id="t0"></th><th id="t1"></th><th id="t2"></th></tr></tfoot></table>
+<label style="display:block;margin-top:10px">Catatan perbedaan<textarea id="u_cat">Gemini memberi kode paling singkat; ChatGPT menambah CSS yang tidak diminta; Claude bertanya dulu soal warna.</textarea></label>
+<div class="row"><button id="u_dl">Unduh CSV</button><span class="note" id="u_msg"></span></div>
+</div>
+
+<h2>5. Generator Rules File (AGENTS.md)</h2>
+<p>Satu rules file dibaca banyak AI coding agent. Isi form, lalu unduh AGENTS.md untuk folder proyek UAS. GEMINI.md atau CLAUDE.md cukup berisi rujukan ke AGENTS.md agar aturannya tidak dobel.</p>
+<div class="card">
+<div class="grid">
+<label>Nama proyek<br><input type="text" id="r_nama" value="Microsite Kedai Kopi Mbah Darmo" style="width:100%"></label>
+<label>Klien dan tujuan<br><input type="text" id="r_tujuan" value="UMKM kopi di Cirebon, menarik pembeli lewat HP" style="width:100%"></label>
+<label>Warna (hex)<br><input type="text" id="r_warna" value="#3B2A20, #F2B705, #FFFFFF" style="width:100%"></label>
+<label>Font<br><input type="text" id="r_font" value="Poppins untuk judul, Inter untuk isi" style="width:100%"></label>
+</div>
+<div class="chk" style="margin-top:8px">
+<label><input type="checkbox" class="rr" checked data-t="HTML, CSS, dan JavaScript murni. Tanpa framework dan tanpa proses build."> Tanpa framework</label>
+<label><input type="checkbox" class="rr" checked data-t="Mobile first, nyaman di lebar 360 px."> Mobile first</label>
+<label><input type="checkbox" class="rr" checked data-t="Semua gambar WebP di folder assets/img dan wajib punya alt text dari metadata_aset.csv."> Gambar WebP dan alt text</label>
+<label><input type="checkbox" class="rr" checked data-t="Hormati prefers-reduced-motion untuk semua animasi."> Animasi aksesibel</label>
+<label><input type="checkbox" class="rr" checked data-t="Beri komentar bahasa Indonesia pada setiap fungsi JavaScript."> Komentar bahasa Indonesia</label>
+<label><input type="checkbox" class="rr" checked data-t="Jangan menambah library, font, atau layanan luar tanpa bertanya dulu."> Larangan menambah library</label>
+<label><input type="checkbox" class="rr" data-t="Jangan menghapus file yang sudah ada; tanyakan dulu bila perlu."> Larangan menghapus file</label>
+</div>
+<pre class="p" id="r_out"></pre>
+<div class="row" style="margin-top:10px"><button id="r_dl">Unduh AGENTS.md</button><button class="alt" id="r_dl2">Unduh GEMINI.md</button><span class="note" id="r_msg"></span></div>
+</div>
+
+<h2>6. Kartu Prompt Library</h2>
+<p>Simpan prompt yang sudah teruji sebagai kartu: nama, tujuan, variabel, prompt, dan catatan hasil. Disimpan di browser ini saja; unduh sebagai Markdown untuk dikumpulkan.</p>
+<div class="card">
+<div class="grid">
+<label>Kode dan nama<br><input type="text" id="l_nama" value="P01 Naskah promosi 30 detik" style="width:100%"></label>
+<label>Tujuan<br><input type="text" id="l_tujuan" value="Menulis naskah narasi video promosi" style="width:100%"></label>
+<label>Variabel<br><input type="text" id="l_var" value="[KLIEN], [PRODUK], [NADA]" style="width:100%"></label>
+</div>
+<label style="display:block;margin-top:8px">Prompt<textarea id="l_prompt">PERAN: Kamu copywriter iklan lokal. KONTEKS: [KLIEN] di Cirebon menjual [PRODUK]. TUGAS: Tulis naskah narasi 30 detik. BATASAN: maksimal 70 kata, nada [NADA], tanpa klaim harga. FORMAT: satu paragraf. CONTOH: "Pagi di Cirebon terasa lengkap dengan..."</textarea></label>
+<label style="display:block">Catatan hasil<input type="text" id="l_cat" value="Diuji di Gemini dan ChatGPT, Gemini lebih sesuai nada lokal" style="width:100%"></label>
+<div class="row" style="margin-top:10px"><button id="l_add">Simpan kartu</button><button class="alt" id="l_md">Unduh library (.md)</button><span class="note" id="l_msg"></span></div>
+<div id="l_list" class="grid" style="margin-top:10px"></div>
+</div>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function copyText(id,msg){const t=$(id).innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{if(msg)$(msg).textContent='Tersalin.';}).catch(()=>{const r=document.createRange();r.selectNodeContents($(id));const s=getSelection();s.removeAllRanges();s.addRange(r);if(msg)$(msg).textContent='Teks terpilih, tekan Ctrl+C.';});}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;a.click();}
+
+// 1
+const CEK=['buatkan website kopi',
+'Buatkan website untuk kedai kopi saya di Cirebon. Websitenya harus bagus dan cocok untuk HP, jangan terlalu panjang.',
+'PERAN: Kamu web developer senior.\nKONTEKS: Saya mahasiswa membuat microsite untuk UMKM kopi di Cirebon, pengunjung mayoritas memakai HP.\nTUGAS: Buat struktur HTML halaman utama.\nBATASAN: tanpa framework, maksimal 120 baris.\nFORMAT: satu blok kode lalu penjelasan 5 poin.\nCONTOH: hero berisi judul besar dan tombol Pesan via WhatsApp.'];
+const KOMP=[['P','Peran',/\b(peran|kamu (adalah |seorang )?|bertindak sebagai|act as|you are)/i,'Siapa AI-nya? Contoh: Kamu web developer senior.'],
+['K','Konteks',/\b(konteks|saya (mahasiswa|sedang|punya|membuat)|untuk (umkm|klien|pengguna)|pengguna|pengunjung)/i,'Situasi dan pengguna. Contoh: pengunjung memakai HP.'],
+['T','Tugas',/\b(tugas|buat(kan)?|tulis(kan)?|susun|jelaskan|perbaiki)/i,'Apa yang dikerjakan, satu kata kerja jelas.'],
+['B','Batasan',/\b(batasan|jangan|tanpa|maksimal|minimal|tidak boleh|hanya)/i,'Apa yang tidak boleh, batas panjang, alat yang dilarang.'],
+['F','Format',/\b(format|tabel|json|daftar|poin|blok kode|markdown|paragraf)/i,'Bentuk jawaban: tabel, poin, blok kode, JSON.'],
+['C','Contoh',/\b(contoh|misalnya|seperti:|example)/i,'Beri contoh hasil yang diinginkan (few-shot).']];
+function cek(){const t=$('cek').value;let n=0,h='';KOMP.forEach(([k,nm,re,tip])=>{const ok=re.test(t);if(ok)n++;h+='<div class="card" style="margin:0;background:#fff"><b class="'+(ok?'ok':'bad')+'">'+(ok?'Ada':'Belum')+'</b> '+k+' = '+nm+(ok?'':'<div class="note">'+tip+'</div>')+'</div>';});
+ $('cekhasil').innerHTML=h;$('cekskor').textContent=n+'/6';$('cekbar').style.width=(n/6*100)+'%';}
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-c]').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('cek').value=CEK[+b.dataset.c];cek();});
+$('cek').addEventListener('input',cek);$('cek').value=CEK[0];cek();
+// 2
+function bangun(){let s='PERAN: '+$('b_p').value+'.\nKONTEKS: '+$('b_k').value+'.\nTUGAS: '+$('b_t').value+'.\nBATASAN: '+$('b_b').value+'.\nFORMAT: '+$('b_f').value+'.\nCONTOH: '+$('b_c').value+'.';
+ if($('b_flip').checked)s='Sebelum menjawab, ajukan 3 pertanyaan klarifikasi kepada saya. Tunggu jawaban saya, baru kerjakan.\n\n'+s;
+ if($('b_refl').checked)s+='\n\nSetelah selesai, periksa jawabanmu sendiri terhadap BATASAN di atas dan sebutkan bagian yang mungkin belum sesuai.';
+ $('b_out').textContent=s.replace(/\.\./g,'.');}
+['b_p','b_k','b_t','b_b','b_f','b_c','b_flip','b_refl'].forEach(i=>$(i).addEventListener('input',bangun));['b_flip','b_refl'].forEach(i=>$(i).addEventListener('change',bangun));bangun();
+// 3
+const POLA=[['Persona','AI diberi peran tertentu agar gaya dan sudut pandangnya sesuai.','Kamu desainer UI senior yang terbiasa membuat website UMKM. Nilai rancangan beranda saya dari sisi keterbacaan di HP.'],
+['Template','AI diminta mengisi kerangka yang sudah kita tentukan.','Isi template berikut untuk 5 produk:\nNama: ...\nDeskripsi (20 kata): ...\nAlt text (15 kata): ...'],
+['Flipped interaction','AI bertanya dulu sebelum mengerjakan, cocok saat kebutuhan belum jelas.','Saya ingin membuat microsite untuk madrasah. Sebelum membuat apa pun, ajukan 5 pertanyaan kepada saya satu per satu.'],
+['Reflection','AI memeriksa dan menjelaskan jawabannya sendiri.','Setelah menulis kode, jelaskan alasan setiap keputusan dan sebutkan dua kemungkinan bug.'],
+['Few-shot','Memberi satu atau dua contoh hasil agar format dan nada ditiru.','Contoh caption yang saya suka: "Hangatnya pagi, sehangat kopi Mbah Darmo." Buat 5 caption lain dengan gaya serupa.'],
+['Pemecahan langkah','Pekerjaan besar dipecah menjadi tahapan yang diperiksa satu per satu.','Kerjakan bertahap: 1) usulkan struktur folder, tunggu persetujuan; 2) buat index.html; 3) baru CSS.']];
+POLA.forEach((p,i)=>{const b=document.createElement('button');b.className='alt'+(i?'':' on');b.textContent=p[0];b.onclick=()=>{[...$('polabtn').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');showPola(i);};$('polabtn').appendChild(b);});
+function showPola(i){const p=POLA[i];$('polaisi').innerHTML='<b>'+p[0]+'</b>: '+esc(p[1])+'<pre class="p">'+esc(p[2])+'</pre>';}showPola(0);
+// 4
+const KRIT=['Mengikuti batasan','Format sesuai permintaan','Kebenaran atau dapat dijalankan','Sesuai konteks klien','Mudah dipahami'];
+const tb=$('u_tab').querySelector('tbody');
+KRIT.forEach(k=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+k+'</td>'+[0,1,2].map(()=>'<td><select>'+[1,2,3,4,5].map(v=>'<option'+(v===3?' selected':'')+'>'+v+'</option>').join('')+'</select></td>').join('');tb.appendChild(tr);});
+function total(){[0,1,2].forEach(j=>{let s=0;tb.querySelectorAll('tr').forEach(tr=>s+=+tr.querySelectorAll('select')[j].value);$('t'+j).textContent=s+' / 25';});
+ document.querySelectorAll('.ai').forEach((a,j)=>$('h'+j).textContent=a.value);}
+$('u_tab').addEventListener('change',total);document.querySelectorAll('.ai').forEach(a=>a.addEventListener('input',total));total();
+$('u_dl').onclick=()=>{const ai=[...document.querySelectorAll('.ai')].map(a=>a.value);const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+ const rows=[['prompt','kriteria',...ai]];tb.querySelectorAll('tr').forEach(tr=>rows.push([$('u_prompt').value,tr.children[0].textContent,...[...tr.querySelectorAll('select')].map(s=>s.value)]));
+ rows.push([$('u_prompt').value,'catatan',$('u_cat').value,'','']);download('uji_lintas_ai.csv','﻿'+rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv');$('u_msg').textContent='CSV terunduh.';};
+// 5
+function rules(){const a=[...document.querySelectorAll('.rr')].filter(c=>c.checked).map(c=>'- '+c.dataset.t);
+ $('r_out').textContent='# AGENTS.md\n\n## Proyek\n'+$('r_nama').value+'. '+$('r_tujuan').value+'.\n\n## Teknologi\n'+(a.find(x=>x.includes('framework'))||'- HTML, CSS, JavaScript.')+'\n\n## Gaya\n- Bahasa UI: Indonesia.\n- Warna: '+$('r_warna').value+'.\n- Font: '+$('r_font').value+'.\n\n## Struktur Folder\n- index.html, css/style.css, js/script.js\n- assets/img (WebP), assets/audio, assets/video\n\n## Aturan\n'+a.filter(x=>!x.includes('framework')).join('\n')+'\n\n## Cara Kerja\n- Usulkan rencana singkat sebelum mengubah banyak file.\n- Jelaskan setiap perubahan dengan bahasa sederhana.';}
+document.querySelectorAll('#r_nama,#r_tujuan,#r_warna,#r_font').forEach(e=>e.addEventListener('input',rules));document.querySelectorAll('.rr').forEach(e=>e.addEventListener('change',rules));rules();
+$('r_dl').onclick=()=>{download('AGENTS.md',$('r_out').textContent);$('r_msg').textContent='AGENTS.md terunduh.';};
+$('r_dl2').onclick=()=>{download('GEMINI.md','# GEMINI.md\n\nIkuti seluruh aturan di file AGENTS.md pada folder yang sama.\nTambahan khusus Gemini: jawab dan beri komentar dalam bahasa Indonesia.\n');$('r_msg').textContent='GEMINI.md terunduh.';};
+// 6
+let LIB=[];try{LIB=JSON.parse(localStorage.getItem('pm2_lib')||'[]');}catch(e){LIB=[];}
+function simpan(){try{localStorage.setItem('pm2_lib',JSON.stringify(LIB));}catch(e){}}
+function tampil(){$('l_list').innerHTML=LIB.map((k,i)=>'<div class="card" style="margin:0;background:#fff"><span class="pill">'+esc(k.nama)+'</span><div class="note" style="margin-top:6px">'+esc(k.tujuan)+'</div><div class="note">Variabel: '+esc(k.v)+'</div><button class="alt" style="margin-top:6px;padding:4px 10px" onclick="LIB.splice('+i+',1);simpan();tampil()">Hapus</button></div>').join('')||'<span class="note">Belum ada kartu.</span>';}
+$('l_add').onclick=()=>{LIB.push({nama:$('l_nama').value,tujuan:$('l_tujuan').value,v:$('l_var').value,p:$('l_prompt').value,c:$('l_cat').value});simpan();tampil();$('l_msg').textContent='Kartu disimpan ('+LIB.length+').';};
+$('l_md').onclick=()=>{const md='# Prompt Library\n\n'+LIB.map(k=>'## '+k.nama+'\n\n- Tujuan: '+k.tujuan+'\n- Variabel: '+k.v+'\n- Catatan hasil: '+k.c+'\n\n```text\n'+k.p+'\n```\n').join('\n');download('prompt_library.md',md);$('l_msg').textContent='prompt_library.md terunduh.';};
+tampil();
+
+</script>
+</body></html>

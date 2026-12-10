@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kedai Kopi Mbah Darmo, Cirebon</title>
+  <meta name="description" content="Kopi dan teh racikan lokal Cirebon. Lihat menu, ikuti kuis rasa, lalu pesan lewat WhatsApp.">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer: script dijalankan setelah HTML selesai dibaca, sebelum halaman dianggap siap -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- Bagian 1: kepala halaman -->
+  <header class="topbar">
+    <a href="#" class="logo">Mbah Darmo</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#menu">Menu</a><a href="#kuis">Kuis</a><a href="#lokasi">Lokasi</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Bagian 2: hero -->
+    <section class="hero">
+      <h1>Kopi Pagi ala Cirebon</h1>
+      <p>Diseduh dari biji lokal setiap pagi. Pilih menu, lalu pesan lewat WhatsApp.</p>
+      <a class="btn" id="pesanHero" href="#menu">Lihat Menu</a>
+    </section>
+
+    <!-- Bagian 3: menu, diisi oleh js/script.js dari daftar MENU -->
+    <section id="menu" class="wrap">
+      <h2>Menu Favorit</h2>
+      <div class="grid" id="daftarMenu"></div>
+    </section>
+
+    <!-- Bagian 4: kuis interaktif -->
+    <section id="kuis" class="wrap kuis">
+      <h2>Kopi Apa yang Cocok untukmu?</h2>
+      <p id="pertanyaan" aria-live="polite"></p>
+      <div id="pilihan" class="pilihan"></div>
+      <p id="hasil" class="hasil" aria-live="polite"></p>
+    </section>
+
+    <!-- Bagian 5: lokasi -->
+    <section id="lokasi" class="wrap">
+      <h2>Lokasi</h2>
+      <p>Jl. Contoh No. 1, Kota Cirebon. Buka setiap hari pukul 07.00 sampai 21.00.</p>
+    </section>
+  </main>
+
+  <footer class="wrap kecil">
+    <p>Foto contoh: ganti dengan foto klien yang sudah diizinkan. Sebagian teks disusun dengan bantuan AI dan telah diperiksa.</p>
+  </footer>
+
+  <a class="wa" id="waMelayang" href="#" aria-label="Pesan via WhatsApp">Pesan</a>
+</body>
+</html>

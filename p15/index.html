@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Presentasi dan Peer Review</title><style>
+:root{--g:#007A38;--y:#F2B705;--l:#DBF1E0;--l2:#EEF8F1;--d:#1F2933;--gr:#5B6B77;--r:#B3261E}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--d);background:#fff;line-height:1.5}
+header{background:var(--g);color:#fff;padding:22px 20px}header h1{margin:0;font-family:Poppins,Inter,sans-serif;font-size:26px}header p{margin:4px 0 0;color:var(--l)}
+main{max-width:980px;margin:0 auto;padding:10px 18px 60px}
+h2{font-family:Poppins,Inter,sans-serif;color:var(--g);margin:34px 0 6px;font-size:21px}
+.card{background:var(--l2);border-radius:12px;padding:16px 18px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+label{font-weight:600;font-size:14px}
+button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:14px}
+button.alt{background:#fff;color:var(--g);border:2px solid var(--g)}button.on{background:var(--y);color:var(--d);border-color:var(--y)}
+select,input[type=number],input[type=text],input[type=url],textarea{padding:7px;border:1px solid #b9c8bf;border-radius:8px;font-size:14px;font-family:inherit;background:#fff}
+textarea{width:100%;min-height:80px}
+pre.p{background:#2B3743;color:#fff;padding:14px;border-radius:10px;overflow:auto;font-size:13px;margin:10px 0 0;white-space:pre-wrap;font-family:Consolas,monospace}
+.big{font-family:Poppins,Inter,sans-serif;font-size:24px;font-weight:700;color:var(--g)}
+.note{font-size:13px;color:var(--gr)}
+.ok{color:var(--g);font-weight:700}.bad{color:var(--r);font-weight:700}.warn{color:#9A6B00;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}th,td{border:1px solid #cfe0d4;padding:6px 8px;vertical-align:top;text-align:left}th{background:var(--g);color:#fff}
+.chk label{display:block;font-weight:500;margin:6px 0}
+.pill{display:inline-block;background:var(--y);color:var(--d);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700}
+.bar{height:12px;background:#dfe7e2;border-radius:6px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--g)}
+</style></head><body>
+<header><h1>Lab Presentasi dan Peer Review</h1><p>Pemrograman Multimedia 2 (BTI318), Pertemuan 15. Berjalan di browser tanpa internet.</p></header>
+<main>
+
+<h2>1. Timer Presentasi 5 Menit</h2>
+<p>Empat segmen dengan durasi tetap. Timer berpindah segmen otomatis dan berbunyi kecil (bila browser mengizinkan). Tampilkan di proyektor saat presentasi.</p>
+<div class="card">
+<div class="row"><button id="t_go">Mulai</button><button class="alt" id="t_pause">Jeda</button><button class="alt" id="t_reset">Ulang</button>
+<label>Total <select id="t_mode"><option value="5">5 menit (progres)</option><option value="7">7 menit (UAS mandiri)</option><option value="10">10 menit (UAS kelompok)</option></select></label></div>
+<div class="big" id="t_big" style="font-size:64px;text-align:center;margin:10px 0">5:00</div>
+<div id="t_seg" class="grid"></div>
+</div>
+
+<h2>2. Lembar Peer Review: Suka, Pertanyaan, Saran</h2>
+<p>Beri feedback yang spesifik dan membangun. Fokus pada produk, bukan orang. Skor 1 sampai 4 untuk tiap kriteria UAS.</p>
+<div class="card">
+<div class="grid">
+<label>Reviewer<br><input type="text" id="r_rev" value="Nama reviewer" style="width:100%"></label>
+<label>Proyek yang direview<br><input type="text" id="r_proj" value="Kelompok 2: Microsite Batik Trusmi" style="width:100%"></label>
+</div>
+<table style="margin-top:10px"><thead><tr><th>Kriteria UAS</th><th>Skor (1 sampai 4)</th></tr></thead><tbody id="r_tab"></tbody></table>
+<div class="grid" style="margin-top:10px">
+<label>Suka (satu hal yang sudah baik)<textarea id="r_s">Galeri motif batik rapi dan foto termuat cepat di HP.</textarea></label>
+<label>Pertanyaan (satu hal yang ingin diketahui)<textarea id="r_p">Bagaimana kuis menentukan motif yang direkomendasikan?</textarea></label>
+<label>Saran (satu hal yang bisa dikerjakan)<textarea id="r_a">Tombol Pesan di HP terlalu kecil; perbesar minimal 44 px.</textarea></label>
+</div>
+<div id="r_cek" class="note"></div>
+<div class="row" style="margin-top:10px"><button id="r_add">Simpan review</button><button class="alt" id="r_dl">Unduh semua review (CSV)</button><span class="note" id="r_msg"></span></div>
+<table style="margin-top:10px"><thead><tr><th>Reviewer</th><th>Proyek</th><th>Total skor</th><th>Saran</th></tr></thead><tbody id="r_list"></tbody></table>
+</div>
+
+<h2>3. Papan Prioritas Perbaikan</h2>
+<p>Masukkan feedback yang Anda terima, lalu kelompokkan: <b>Wajib</b> (melanggar kriteria penerimaan PRD), <b>Penting</b> (mengganggu pengguna), <b>Bagus bila sempat</b>.</p>
+<div class="card">
+<div class="row"><input type="text" id="p_in" value="Video tidak bisa diputar di HP" style="flex:1;min-width:240px"><select id="p_cat"><option>Wajib</option><option>Penting</option><option>Bagus bila sempat</option></select><button id="p_add">Tambah</button></div>
+<div class="grid" style="margin-top:12px" id="p_board"></div>
+<div class="row" style="margin-top:10px"><button class="alt" id="p_dl">Unduh rencana (.md)</button><span class="note" id="p_msg"></span></div>
+</div>
+
+<h2>4. Latihan Tanya Jawab Kode</h2>
+<p>Pilih satu bagian kode Anda. Kartu acak berikut mirip pertanyaan UAS. Jawab dengan suara tanpa AI, lalu coba ubah kodenya.</p>
+<div class="card"><button id="q_go">Ambil kartu pertanyaan</button><div class="big" id="q_out" style="font-size:20px;margin-top:12px"></div><p class="note" id="q_tip"></p></div>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function copyText(id,msg){const t=$(id).innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{if(msg)$(msg).textContent='Tersalin.';}).catch(()=>{const r=document.createRange();r.selectNodeContents($(id));const s=getSelection();s.removeAllRanges();s.addRange(r);if(msg)$(msg).textContent='Teks terpilih, tekan Ctrl+C.';});}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;a.click();}
+
+// 1
+const SEGP={5:[['Masalah klien',30],['Solusi dan demo',180],['Cara pembuatan dan peran AI',60],['Kendala dan rencana',30]],7:[['Masalah klien',45],['Demo HP dan laptop',240],['Cara pembuatan dan peran AI',90],['Etika, lisensi, rencana',45]],10:[['Masalah klien',60],['Demo HP dan laptop',330],['Cara pembuatan, AI, pembagian peran',150],['Etika, lisensi, uji pengguna',60]]};
+let segs,idx,left,iv=null;
+function tset(){segs=SEGP[$('t_mode').value];idx=0;left=segs.reduce((a,s)=>a+s[1],0);clearInterval(iv);iv=null;tdraw();}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function tdraw(){$('t_big').textContent=fmt(left);let acc=0,tot=segs.reduce((a,s)=>a+s[1],0),el=tot-left;
+ $('t_seg').innerHTML=segs.map((s,i)=>{const st=acc;acc+=s[1];const on=el>=st&&el<acc;const done=el>=acc;return '<div class="card" style="margin:0;background:'+(on?'#F2B705':(done?'#DBF1E0':'#fff'))+'"><b>'+s[0]+'</b><div class="note">'+fmt(s[1])+'</div></div>';}).join('');
+ $('t_big').style.color=left<=30?'#B3261E':'#007A38';}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=880;o.connect(a.destination);o.start();o.stop(a.currentTime+0.15);}catch(e){}}
+$('t_go').onclick=()=>{if(iv)return;iv=setInterval(()=>{if(left<=0){clearInterval(iv);iv=null;beep();return;}const tot=segs.reduce((a,s)=>a+s[1],0);let acc=0;const before=segs.findIndex(s=>{acc+=s[1];return tot-left<acc;});left--;acc=0;const after=segs.findIndex(s=>{acc+=s[1];return tot-left<acc;});if(after!==before)beep();tdraw();},1000);};
+$('t_pause').onclick=()=>{clearInterval(iv);iv=null;};$('t_reset').onclick=tset;$('t_mode').onchange=tset;tset();
+// 2
+const KR=['Kesesuaian dengan PRD','Fungsi dan interaktivitas','Kualitas multimedia dan desain','Kejelasan penjelasan kode','Etika dan dokumentasi'];
+$('r_tab').innerHTML=KR.map((k,i)=>'<tr><td>'+k+'</td><td>'+[1,2,3,4].map(v=>'<label style="margin-right:10px;font-weight:500"><input type="radio" name="k'+i+'" value="'+v+'"'+(v===3?' checked':'')+'> '+v+'</label>').join('')+'</td></tr>').join('');
+const SAMAR=/^(bagus|keren|mantap|oke|ok|sudah baik|kurang|jelek)[.!]?$/i;
+function rc(){const w=[];['r_s','r_p','r_a'].forEach((i,k)=>{const t=$(i).value.trim();if(t.split(/\s+/).length<4||SAMAR.test(t))w.push(['Suka','Pertanyaan','Saran'][k]+' terlalu umum, sebutkan bagian yang spesifik');});
+ $('r_cek').innerHTML=w.length?'<span class="warn">'+w.join('; ')+'.</span>':'<span class="ok">Feedback sudah spesifik.</span>';}
+['r_s','r_p','r_a'].forEach(i=>$(i).addEventListener('input',rc));rc();
+let RV=[];const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+function rl(){$('r_list').innerHTML=RV.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+r[2]+' / 20</td><td>'+esc(r[5])+'</td></tr>').join('');}
+$('r_add').onclick=()=>{const sk=KR.map((k,i)=>+document.querySelector('input[name="k'+i+'"]:checked').value);RV.push([$('r_rev').value,$('r_proj').value,sk.reduce((a,b)=>a+b,0),$('r_s').value,$('r_p').value,$('r_a').value,...sk]);rl();$('r_msg').textContent='Review tersimpan ('+RV.length+').';};
+$('r_dl').onclick=()=>download('peer_review.csv','﻿'+[['reviewer','proyek','total','suka','pertanyaan','saran',...KR],...RV].map(r=>r.map(q).join(',')).join('\n'),'text/csv');
+// 3
+let PB={'Wajib':['Tombol Pesan tidak membuka WhatsApp di beberapa HP'],'Penting':['Teks hero terlalu panjang di HP'],'Bagus bila sempat':['Tambah mode gelap']};
+const COL={'Wajib':'#B3261E','Penting':'#9A6B00','Bagus bila sempat':'#007A38'};
+function pb(){$('p_board').innerHTML=Object.keys(PB).map(k=>'<div class="card" style="margin:0;background:#fff;border-top:4px solid '+COL[k]+'"><b style="color:'+COL[k]+'">'+k+'</b><ol style="padding-left:18px;margin:6px 0">'+PB[k].map((t,i)=>'<li>'+esc(t)+' <a href="#" onclick="PB[\''+k+'\'].splice('+i+',1);pb();return false" class="note">hapus</a></li>').join('')+'</ol></div>').join('');}
+$('p_add').onclick=()=>{const t=$('p_in').value.trim();if(t){PB[$('p_cat').value].push(t);pb();$('p_in').value='';}};pb();
+$('p_dl').onclick=()=>{let md='# Rencana Perbaikan Sebelum UAS\n';Object.keys(PB).forEach(k=>{md+='\n## '+k+'\n'+PB[k].map(t=>'- [ ] '+t).join('\n')+'\n';});download('rencana_perbaikan.md',md);$('p_msg').textContent='Terunduh.';};
+// 4
+const QQ=[['Tunjukkan file yang mengatur fitur interaktif Anda. Jelaskan alurnya dari klik sampai hasil tampil.','Sebut nama fungsi dan urutan pemanggilannya.'],['Ubah warna tombol utama ke warna lain di palet, lalu refresh.','Cari variabel warna di :root pada CSS.'],
+['Ubah satu pertanyaan kuis atau satu data menu di kode.','Cari array data di script.js.'],['Kriteria penerimaan mana yang belum terpenuhi dan mengapa?','Buka PRD.md dan centang satu per satu.'],['Apa isi AGENTS.md Anda dan bagaimana pengaruhnya pada hasil AI?','Sebut satu aturan dan contoh kodenya.'],
+['Ceritakan satu bug dari AI yang Anda temukan dan cara memperbaikinya.','Lihat catatan iterasi P12 dan temuan T6.'],['Berapa skor Lighthouse Anda dan perbaikan apa yang menaikkannya?','Siapkan screenshot sebelum dan sesudah.'],['Mengapa gambar memakai loading lazy dan atribut alt?','Kecepatan dan aksesibilitas.'],
+['Bagaimana proses deploy Anda? Apa yang terjadi bila nama file gambar salah huruf besar?','Server membedakan huruf besar kecil.'],['Sebutkan lisensi tiga aset yang Anda pakai.','Buka KREDIT.md.'],['Bagian mana yang ditulis AI dan bagian mana yang Anda ubah sendiri?','Buka AI usage log.']];
+$('q_go').onclick=()=>{const k=QQ[Math.floor(Math.random()*QQ.length)];$('q_out').textContent=k[0];$('q_tip').textContent='Petunjuk: '+k[1];};
+
+</script>
+</body></html>

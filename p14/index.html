@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Lisensi, Disclosure, dan Deploy</title><style>
+:root{--g:#007A38;--y:#F2B705;--l:#DBF1E0;--l2:#EEF8F1;--d:#1F2933;--gr:#5B6B77;--r:#B3261E}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--d);background:#fff;line-height:1.5}
+header{background:var(--g);color:#fff;padding:22px 20px}header h1{margin:0;font-family:Poppins,Inter,sans-serif;font-size:26px}header p{margin:4px 0 0;color:var(--l)}
+main{max-width:980px;margin:0 auto;padding:10px 18px 60px}
+h2{font-family:Poppins,Inter,sans-serif;color:var(--g);margin:34px 0 6px;font-size:21px}
+.card{background:var(--l2);border-radius:12px;padding:16px 18px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+label{font-weight:600;font-size:14px}
+button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:14px}
+button.alt{background:#fff;color:var(--g);border:2px solid var(--g)}button.on{background:var(--y);color:var(--d);border-color:var(--y)}
+select,input[type=number],input[type=text],input[type=url],textarea{padding:7px;border:1px solid #b9c8bf;border-radius:8px;font-size:14px;font-family:inherit;background:#fff}
+textarea{width:100%;min-height:80px}
+pre.p{background:#2B3743;color:#fff;padding:14px;border-radius:10px;overflow:auto;font-size:13px;margin:10px 0 0;white-space:pre-wrap;font-family:Consolas,monospace}
+.big{font-family:Poppins,Inter,sans-serif;font-size:24px;font-weight:700;color:var(--g)}
+.note{font-size:13px;color:var(--gr)}
+.ok{color:var(--g);font-weight:700}.bad{color:var(--r);font-weight:700}.warn{color:#9A6B00;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}th,td{border:1px solid #cfe0d4;padding:6px 8px;vertical-align:top;text-align:left}th{background:var(--g);color:#fff}
+.chk label{display:block;font-weight:500;margin:6px 0}
+.pill{display:inline-block;background:var(--y);color:var(--d);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700}
+.bar{height:12px;background:#dfe7e2;border-radius:6px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--g)}
+</style></head><body>
+<header><h1>Lab Lisensi, Disclosure, dan Deploy</h1><p>Pemrograman Multimedia 2 (BTI318), Pertemuan 14. Berjalan di browser tanpa internet. Bukan nasihat hukum; selalu baca ketentuan lisensi di situs sumbernya.</p></header>
+<main>
+
+<h2>1. Pemilih dan Pembaca Lisensi Creative Commons</h2>
+<p>Jawab dua pertanyaan untuk menemukan lisensi yang sesuai, atau pilih lisensi untuk melihat kewajiban pemakainya.</p>
+<div class="card">
+<div class="grid">
+<label>Boleh dipakai untuk kegiatan komersial (misalnya promosi UMKM)?<br><select id="cc_k"><option value="1">Ya</option><option value="0">Tidak</option></select></label>
+<label>Boleh diubah (dipotong, diberi teks, digabung)?<br><select id="cc_m"><option value="1">Ya</option><option value="sa">Ya, asal karya turunan memakai lisensi sama</option><option value="0">Tidak</option></select></label>
+</div>
+<div class="big" id="cc_out" style="margin-top:10px"></div>
+<div class="row" style="margin-top:12px" id="cc_btn"></div>
+<div id="cc_info" style="margin-top:8px"></div>
+</div>
+
+<h2>2. Daftar Lisensi Aset</h2>
+<p>Catat setiap aset microsite: foto, musik, font, ikon, video, dan aset buatan AI. Unduh sebagai CSV atau KREDIT.md untuk repositori.</p>
+<div class="card">
+<div class="grid">
+<label>Aset<br><input type="text" id="a_aset" value="Musik latar video promosi" style="width:100%"></label>
+<label>Sumber dan link<br><input type="text" id="a_src" value="YouTube Audio Library" style="width:100%"></label>
+<label>Pembuat<br><input type="text" id="a_by" value="(sesuai keterangan lagu)" style="width:100%"></label>
+<label>Lisensi<br><select id="a_lic"><option>Milik klien, izin tertulis</option><option>Karya sendiri</option><option>CC0</option><option>CC BY 4.0</option><option>CC BY-SA 4.0</option><option>Lisensi Unsplash</option><option>Lisensi Pixabay</option><option>SIL Open Font License</option><option>MIT</option><option>Sesuai ketentuan YouTube Audio Library</option><option>Dibuat dengan AI (ketentuan layanan)</option></select></label>
+<label>Keterangan AI<br><select id="a_ai"><option>Tidak memakai AI</option><option>Dibuat dengan AI</option><option>Diedit dengan bantuan AI</option></select></label>
+</div>
+<div class="row" style="margin-top:10px"><button id="a_add">Tambah</button><button class="alt" id="a_csv">Unduh CSV</button><button class="alt" id="a_md">Unduh KREDIT.md</button><span class="note" id="a_msg"></span></div>
+<table style="margin-top:10px"><thead><tr><th>No</th><th>Aset</th><th>Sumber</th><th>Pembuat</th><th>Lisensi</th><th>AI</th><th>Peringatan</th></tr></thead><tbody id="a_tab"></tbody></table>
+</div>
+
+<h2>3. Penyusun Teks Disclosure AI</h2>
+<p>Centang bagian yang dibuat atau dibantu AI. Teksnya siap ditempel di bagian "Tentang Proyek" microsite.</p>
+<div class="card">
+<div class="chk">
+<label><input type="checkbox" class="ds" checked data-t="teks dan naskah"> Teks dan naskah</label>
+<label><input type="checkbox" class="ds" checked data-t="alt text dan caption gambar"> Alt text dan caption</label>
+<label><input type="checkbox" class="ds" data-t="sebagian gambar dan ilustrasi"> Gambar atau ilustrasi</label>
+<label><input type="checkbox" class="ds" checked data-t="narasi suara"> Narasi suara</label>
+<label><input type="checkbox" class="ds" checked data-t="sebagian kode program"> Kode program</label>
+</div>
+<div class="row"><label>Alat AI <input type="text" id="ds_alat" value="Gemini, Google AI Studio, Google Stitch" style="width:340px"></label><label>Nama pembuat <input type="text" id="ds_nama" value="Nama Mahasiswa, Teknik Informatika UNU Cirebon" style="width:320px"></label></div>
+<pre class="p" id="ds_out"></pre>
+<div class="row" style="margin-top:10px"><button onclick="copyText('ds_out','ds_msg')">Salin teks</button><button class="alt" id="ds_html">Salin sebagai HTML</button><span class="note" id="ds_msg"></span></div>
+</div>
+
+<h2>4. Cek Nama File Sebelum Deploy</h2>
+<p>Laptop Windows dan Mac sering tidak membedakan huruf besar dan kecil, tetapi server GitHub Pages dan Netlify membedakannya. Gambar yang tampil di laptop bisa hilang setelah deploy. Tempel daftar path di kode dan daftar nama file di folder.</p>
+<div class="card"><div class="grid">
+<label>Path di kode (satu per baris)<textarea id="f_kode">assets/img/Kopi-Susu.webp
+assets/img/kopi-hitam.webp
+assets/img/teh botol.webp
+assets/audio/narasi.mp3</textarea></label>
+<label>File di folder (satu per baris)<textarea id="f_folder">assets/img/kopi-susu.webp
+assets/img/kopi-hitam.webp
+assets/img/teh botol.webp
+assets/audio/narasi.MP3</textarea></label>
+</div>
+<table style="margin-top:10px"><thead><tr><th>Path di kode</th><th>Status</th><th>Saran</th></tr></thead><tbody id="f_tab"></tbody></table>
+</div>
+
+<h2>5. Checklist Deploy</h2>
+<div class="card">
+<div class="row"><button class="alt on" data-d="0">GitHub Pages</button><button class="alt" data-d="1">Netlify Drop</button></div>
+<div class="chk" id="dp_box" style="margin-top:10px"></div>
+<p class="note" id="dp_n"></p>
+</div>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function copyText(id,msg){const t=$(id).innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{if(msg)$(msg).textContent='Tersalin.';}).catch(()=>{const r=document.createRange();r.selectNodeContents($(id));const s=getSelection();s.removeAllRanges();s.addRange(r);if(msg)$(msg).textContent='Teks terpilih, tekan Ctrl+C.';});}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;a.click();}
+
+// 1
+const LIC={'CC0':['Bebas dipakai, diubah, dan dikomersialkan tanpa wajib menyebut nama.','Tetap baik menyebut sumber.'],
+'CC BY':['Boleh dipakai, diubah, dan dikomersialkan.','Wajib menyebut nama pembuat, judul atau sumber, lisensi, dan perubahan yang dibuat.'],
+'CC BY-SA':['Boleh dipakai, diubah, dan dikomersialkan.','Wajib menyebut nama; karya turunan harus memakai lisensi yang sama.'],
+'CC BY-NC':['Boleh dipakai dan diubah untuk nonkomersial.','Wajib menyebut nama; tidak untuk promosi usaha klien.'],
+'CC BY-ND':['Boleh dipakai dan dikomersialkan tanpa diubah.','Wajib menyebut nama; tidak boleh dipotong, diberi teks, atau digabung.'],
+'CC BY-NC-SA':['Nonkomersial, boleh diubah dengan lisensi sama.','Tidak cocok untuk promosi UMKM.'],
+'CC BY-NC-ND':['Paling ketat: nonkomersial dan tanpa perubahan.','Tidak cocok untuk proyek klien.']};
+function ccpick(){const k=$('cc_k').value==='1',m=$('cc_m').value;let l='CC BY'+(k?'':'-NC')+(m==='sa'?'-SA':(m==='0'?'-ND':''));$('cc_out').textContent='Lisensi yang sesuai: '+l;showLic(l);}
+function showLic(l){$('cc_info').innerHTML='<b>'+l+'</b>: '+LIC[l][0]+' <span class="'+(l.includes('NC')?'bad':'ok')+'">'+LIC[l][1]+'</span>';}
+Object.keys(LIC).forEach(l=>{const b=document.createElement('button');b.className='alt';b.textContent=l;b.onclick=()=>showLic(l);$('cc_btn').appendChild(b);});
+['cc_k','cc_m'].forEach(i=>$(i).addEventListener('change',ccpick));ccpick();
+// 2
+let AS=[['Foto produk (10 file)','Dokumentasi klien','Pemilik usaha','Milik klien, izin tertulis','Diedit dengan bantuan AI'],['Font Poppins','Google Fonts','Indian Type Foundry','SIL Open Font License','Tidak memakai AI'],['Narasi video','Google AI Studio (TTS)','Mahasiswa','Dibuat dengan AI (ketentuan layanan)','Dibuat dengan AI']];
+function warn(r){const w=[];if(/BY/.test(r[3])&&!r[2].trim())w.push('Isi nama pembuat (wajib untuk CC BY)');if(/NC/.test(r[3]))w.push('NC: tidak untuk promosi usaha');if(/Dibuat dengan AI/.test(r[4]))w.push('Cantumkan di disclosure AI');if(!r[1].trim())w.push('Sumber kosong');return w.join('; ');}
+function ta(){$('a_tab').innerHTML=AS.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'<td class="warn">'+esc(warn(r))+'</td></tr>').join('');}
+$('a_add').onclick=()=>{AS.push([$('a_aset').value,$('a_src').value,$('a_by').value,$('a_lic').value,$('a_ai').value]);ta();$('a_msg').textContent='Ditambahkan ('+AS.length+' aset).';};ta();
+const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+$('a_csv').onclick=()=>download('daftar_lisensi.csv','﻿'+[['aset','sumber','pembuat','lisensi','keterangan_ai'],...AS].map(r=>r.map(q).join(',')).join('\n'),'text/csv');
+$('a_md').onclick=()=>download('KREDIT.md','# Kredit dan Lisensi Aset\n\n| No | Aset | Sumber | Pembuat | Lisensi | Keterangan AI |\n|---|---|---|---|---|---|\n'+AS.map((r,i)=>'| '+(i+1)+' | '+r.join(' | ')+' |').join('\n')+'\n');
+// 3
+function ds(){const p=[...document.querySelectorAll('.ds')].filter(c=>c.checked).map(c=>c.dataset.t);const list=p.length>1?p.slice(0,-1).join(', ')+', dan '+p[p.length-1]:(p[0]||'');
+ $('ds_out').textContent='Tentang Proyek\n\nMicrosite ini dibuat oleh '+$('ds_nama').value+' sebagai proyek mata kuliah Pemrograman Multimedia 2. '+(p.length?'Sebagian '+list+' disusun dengan bantuan AI ('+$('ds_alat').value+'), lalu diperiksa, disunting, dan disetujui oleh pembuat. ':'')+'Foto produk dipakai dengan izin pemilik usaha. Daftar sumber dan lisensi aset tersedia di file KREDIT.md pada repositori proyek.';}
+document.querySelectorAll('.ds').forEach(c=>c.addEventListener('change',ds));['ds_alat','ds_nama'].forEach(i=>$(i).addEventListener('input',ds));ds();
+$('ds_html').onclick=()=>{const t=$('ds_out').textContent.split('\n\n');const h='<section id="tentang">\n  <h2>'+t[0]+'</h2>\n  <p>'+esc(t[1])+'</p>\n</section>';(navigator.clipboard?navigator.clipboard.writeText(h):Promise.reject()).then(()=>$('ds_msg').textContent='HTML tersalin.').catch(()=>$('ds_msg').textContent=h);};
+// 4
+function fc(){const kode=$('f_kode').value.split('\n').map(s=>s.trim()).filter(Boolean),fol=$('f_folder').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ $('f_tab').innerHTML=kode.map(k=>{let st,sr;if(fol.includes(k)){st='<span class="ok">Cocok</span>';sr=/\s/.test(k)?'Cocok, tetapi hindari spasi: ganti dengan tanda hubung.':'';}
+  else{const m=fol.find(f=>f.toLowerCase()===k.toLowerCase());if(m){st='<span class="bad">Beda huruf besar kecil</span>';sr='Di server akan hilang. Samakan menjadi: '+m;}else{st='<span class="bad">Tidak ada</span>';sr='File tidak ditemukan di folder.';}}
+  return '<tr><td>'+esc(k)+'</td><td>'+st+'</td><td>'+esc(sr)+'</td></tr>';}).join('');}
+['f_kode','f_folder'].forEach(i=>$(i).addEventListener('input',fc));fc();
+// 5
+const DP=[['Repositori publik berisi index.html di folder utama','Semua path gambar memakai huruf kecil dan tanpa spasi','Tidak ada kunci API atau data pribadi di kode','Buka Settings, Pages, pilih Deploy from a branch, branch main, folder / (root), Save','Tunggu satu sampai dua menit, buka URL username.github.io/nama-repo','Uji URL di HP: gambar, audio, video, link WhatsApp','Jalankan Lighthouse pada URL yang sudah online','Cantumkan URL di README dan kirim ke klien'],
+['Folder proyek berisi index.html di bagian paling atas','Semua path gambar memakai huruf kecil dan tanpa spasi','Tidak ada kunci API atau data pribadi di kode','Buka app.netlify.com/drop dan seret folder proyek','Masuk atau daftar untuk klaim situs; situs tanpa akun dihapus otomatis dalam waktu singkat','Ganti nama situs di Site settings agar mudah diingat','Uji URL di HP dan jalankan Lighthouse','Untuk pembaruan, seret folder baru ke halaman Deploys situs yang sama']];
+function dp(i){$('dp_box').innerHTML=DP[i].map(t=>'<label><input type="checkbox" class="dpc"> '+t+'</label>').join('');const u=()=>{const c=[...document.querySelectorAll('.dpc')];$('dp_n').textContent=c.filter(x=>x.checked).length+' dari '+c.length+' langkah selesai.';};document.querySelectorAll('.dpc').forEach(c=>c.addEventListener('change',u));u();}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-d]').forEach(x=>x.classList.remove('on'));b.classList.add('on');dp(+b.dataset.d);});dp(0);
+
+</script>
+</body></html>

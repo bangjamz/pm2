@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Vibe Coding dan Git</title><style>
+:root{--g:#007A38;--y:#F2B705;--l:#DBF1E0;--l2:#EEF8F1;--d:#1F2933;--gr:#5B6B77;--r:#B3261E}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--d);background:#fff;line-height:1.5}
+header{background:var(--g);color:#fff;padding:22px 20px}header h1{margin:0;font-family:Poppins,Inter,sans-serif;font-size:26px}header p{margin:4px 0 0;color:var(--l)}
+main{max-width:980px;margin:0 auto;padding:10px 18px 60px}
+h2{font-family:Poppins,Inter,sans-serif;color:var(--g);margin:34px 0 6px;font-size:21px}
+.card{background:var(--l2);border-radius:12px;padding:16px 18px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+label{font-weight:600;font-size:14px}
+button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:14px}
+button.alt{background:#fff;color:var(--g);border:2px solid var(--g)}button.on{background:var(--y);color:var(--d);border-color:var(--y)}
+select,input[type=number],input[type=text],input[type=url],textarea{padding:7px;border:1px solid #b9c8bf;border-radius:8px;font-size:14px;font-family:inherit;background:#fff}
+textarea{width:100%;min-height:80px}
+pre.p{background:#2B3743;color:#fff;padding:14px;border-radius:10px;overflow:auto;font-size:13px;margin:10px 0 0;white-space:pre-wrap;font-family:Consolas,monospace}
+.big{font-family:Poppins,Inter,sans-serif;font-size:24px;font-weight:700;color:var(--g)}
+.note{font-size:13px;color:var(--gr)}
+.ok{color:var(--g);font-weight:700}.bad{color:var(--r);font-weight:700}.warn{color:#9A6B00;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}th,td{border:1px solid #cfe0d4;padding:6px 8px;vertical-align:top;text-align:left}th{background:var(--g);color:#fff}
+.chk label{display:block;font-weight:500;margin:6px 0}
+.pill{display:inline-block;background:var(--y);color:var(--d);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700}
+.bar{height:12px;background:#dfe7e2;border-radius:6px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--g)}
+</style></head><body>
+<header><h1>Lab Vibe Coding dan Git</h1><p>Pemrograman Multimedia 2 (BTI318), Pertemuan 12. Pendamping AI coding agent. Berjalan di browser tanpa internet.</p></header>
+<main>
+
+<h2>1. Prompt Pembuka: Rencana Dulu, Kode Kemudian</h2>
+<p>Tempel PRD dan AGENTS.md Anda. Lab menyusun prompt pembuka yang meminta agen membuat <b>rencana</b> dan <b>bertanya</b> sebelum menulis kode.</p>
+<div class="card">
+<div class="grid">
+<label>Alat<br><select id="a_alat"><option>Antigravity</option><option>Google AI Studio (Build)</option><option>Gemini atau ChatGPT (chat)</option><option>Claude Code atau Codex</option></select></label>
+<label>Jumlah langkah rencana<br><input type="number" id="a_n" value="6" min="3" max="10"></label>
+</div>
+<label style="display:block;margin-top:8px">PRD (ringkas)<textarea id="a_prd">PRD: Microsite Kedai Kopi Mbah Darmo. Wajib: hero, menu card 2 kolom di HP dengan tombol Pesan ke wa.me, kuis 3 pertanyaan, lokasi. Kriteria: alt text dari metadata_aset.csv, prefers-reduced-motion, Lighthouse Accessibility minimal 90. Di luar cakupan: login, pembayaran.</textarea></label>
+<label style="display:block">AGENTS.md (ringkas)<textarea id="a_rules">HTML, CSS, JS murni tanpa framework. Warna #3B2A20, #F2B705. Gambar WebP di assets/img. Komentar bahasa Indonesia. Jangan menambah library tanpa bertanya.</textarea></label>
+<pre class="p" id="a_out"></pre>
+<div class="row" style="margin-top:10px"><button onclick="copyText('a_out','a_msg')">Salin prompt</button><span class="note" id="a_msg"></span></div>
+</div>
+
+<h2>2. Papan Langkah Kecil</h2>
+<p>Bangun satu fitur per langkah. Setelah satu langkah berhasil dan Anda pahami, centang lalu <b>commit</b>. Prompt per langkah siap disalin.</p>
+<div class="card">
+<table><thead><tr><th>Selesai</th><th>Langkah</th><th>Prompt untuk agen</th></tr></thead><tbody id="l_tab"></tbody></table>
+<div class="row" style="margin-top:10px"><div style="flex:1"><div class="bar"><i id="l_bar" style="width:0"></i></div></div><span class="big" id="l_skor"></span></div>
+</div>
+
+<h2>3. Penyusun Pesan Commit</h2>
+<p>Pesan commit yang jelas memudahkan kembali ke versi sebelumnya bila AI merusak sesuatu. Pola sederhana: <b>jenis: apa yang berubah</b>.</p>
+<div class="card">
+<div class="row">
+<label>Jenis <select id="c_j"><option value="tambah">tambah (fitur baru)</option><option value="perbaiki">perbaiki (bug)</option><option value="ubah">ubah (tampilan atau isi)</option><option value="rapikan">rapikan (tanpa ubah fungsi)</option><option value="dok">dok (dokumen)</option></select></label>
+<label>Apa yang berubah <input type="text" id="c_apa" value="card menu 2 kolom dengan tombol Pesan" style="width:320px"></label>
+</div>
+<pre class="p" id="c_out"></pre>
+<div id="c_cek" class="note" style="margin-top:6px"></div>
+<div class="row" style="margin-top:10px"><button onclick="copyText('c_out','c_msg')">Salin</button><span class="note" id="c_msg"></span></div>
+</div>
+
+<h2>4. Catatan Iterasi</h2>
+<p>Catat setiap putaran kerja dengan agen. Catatan ini bahan AI usage log dan Tugas T6.</p>
+<div class="card">
+<div class="grid">
+<label>Langkah<br><input type="text" id="i_l" value="Langkah 2: card menu" style="width:100%"></label>
+<label>Prompt (ringkas)<br><input type="text" id="i_p" value="Kerjakan langkah 2 saja, data menu dari array JS" style="width:100%"></label>
+<label>Hasil<br><input type="text" id="i_h" value="Card tampil, tetapi 3 kolom di HP" style="width:100%"></label>
+<label>Masalah dan perbaikan<br><input type="text" id="i_m" value="Minta grid 2 kolom di bawah 768 px; berhasil" style="width:100%"></label>
+</div>
+<div class="row" style="margin-top:10px"><button id="i_add">Tambah</button><button class="alt" id="i_dl">Unduh CSV</button><span class="note" id="i_msg"></span></div>
+<table style="margin-top:10px"><thead><tr><th>No</th><th>Langkah</th><th>Prompt</th><th>Hasil</th><th>Masalah dan perbaikan</th></tr></thead><tbody id="i_tab"></tbody></table>
+</div>
+
+<h2>5. Latihan Membaca Kode Hasil AI</h2>
+<p>Di kelas ini Anda wajib memahami kode. Potongan berikut dari Template Starter. Jawab tanpa bertanya ke AI.</p>
+<div class="card" id="q_box"></div>
+<div class="card"><span class="big" id="q_skor"></span></div>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function copyText(id,msg){const t=$(id).innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{if(msg)$(msg).textContent='Tersalin.';}).catch(()=>{const r=document.createRange();r.selectNodeContents($(id));const s=getSelection();s.removeAllRanges();s.addRange(r);if(msg)$(msg).textContent='Teks terpilih, tekan Ctrl+C.';});}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;a.click();}
+
+// 1
+function ap(){const n=$('a_n').value,al=$('a_alat').value;
+ let pre=al.startsWith('Google AI Studio')?'Buat sebagai situs statis: satu index.html, satu style.css, satu script.js, tanpa React dan tanpa server.\n':'';
+ $('a_out').textContent='Kamu AI coding agent untuk proyek microsite mahasiswa. Baca PRD dan aturan proyek berikut. Jangan menulis kode dulu.\n'+pre+'1. Buat rencana implementasi dalam '+n+' langkah kecil.\n2. Sebutkan file yang akan dibuat atau diubah.\n3. Tanyakan hal yang belum jelas.\nSetelah saya setujui, kerjakan langkah 1 saja, lalu jelaskan setiap fungsi dalam satu kalimat.\n\n[PRD]\n'+$('a_prd').value+'\n\n[AGENTS.md]\n'+$('a_rules').value;}
+['a_alat','a_n','a_prd','a_rules'].forEach(i=>{$(i).addEventListener('input',ap);$(i).addEventListener('change',ap);});ap();
+// 2
+const LG=[['Struktur HTML dan CSS dasar','Kerjakan langkah 1 saja: buat index.html, css/style.css, js/script.js kosong dengan struktur hero, menu, kuis, lokasi sesuai PRD. Pakai warna dan font dari AGENTS.md.'],
+['Card menu dari array JS','Kerjakan langkah 2 saja: card menu 2 kolom di HP, data menu dari array JavaScript berisi nama, harga, foto WebP, dan alt text. Jelaskan setiap fungsi dalam 1 kalimat.'],
+['Tombol Pesan WhatsApp','Kerjakan langkah 3 saja: tombol Pesan di setiap card membuka wa.me dengan teks berisi nama menu. Pakai encodeURIComponent.'],
+['Fitur interaktif (kuis)','Kerjakan langkah 4 saja: kuis 3 pertanyaan pilihan ganda yang menghasilkan rekomendasi menu dan tombol Pesan.'],
+['Animasi bermakna','Kerjakan langkah 5 saja: animasi muncul halus pada card saat masuk layar, 400 ms ease-out, dan matikan bila prefers-reduced-motion.'],
+['Uji HP dan rapikan','Periksa seluruh kode terhadap kriteria penerimaan PRD. Sebutkan yang belum terpenuhi, jangan mengubah apa pun dulu.']];
+$('l_tab').innerHTML=LG.map((l,i)=>'<tr><td><input type="checkbox" class="lc"></td><td><b>'+(i+1)+'.</b> '+l[0]+'</td><td><span id="lp'+i+'">'+esc(l[1])+'</span> <button class="alt" style="padding:2px 8px" onclick="copyText(\'lp'+i+'\')">Salin</button></td></tr>').join('');
+function lb(){const c=[...document.querySelectorAll('.lc')],n=c.filter(x=>x.checked).length;$('l_bar').style.width=(n/c.length*100)+'%';$('l_skor').textContent=n+'/'+c.length+' langkah';}
+document.querySelectorAll('.lc').forEach(c=>c.addEventListener('change',lb));document.querySelectorAll('.lc')[0].checked=true;lb();
+// 3
+function cm(){const t=$('c_j').value+': '+$('c_apa').value.trim();$('c_out').textContent='git add .\ngit commit -m "'+t.replace(/"/g,"'")+'"';
+ const w=$('c_apa').value.trim().split(/\s+/).length;$('c_cek').innerHTML=w<3?'<span class="warn">Terlalu singkat. Sebutkan apa yang berubah.</span>':(w>12?'<span class="warn">Terlalu panjang. Cukup satu kalimat pendek.</span>':'<span class="ok">Pesan jelas.</span>');}
+['c_j','c_apa'].forEach(i=>{$(i).addEventListener('input',cm);$(i).addEventListener('change',cm);});cm();
+// 4
+let IT=[['Langkah 1: struktur','Kerjakan langkah 1 saja','File dibuat, warna sesuai','Agen menambah Bootstrap; diminta hapus sesuai AGENTS.md']];
+const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+function ti(){$('i_tab').innerHTML=IT.map((r,i)=>'<tr><td>'+(i+1)+'</td>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('');}
+$('i_add').onclick=()=>{IT.push([$('i_l').value,$('i_p').value,$('i_h').value,$('i_m').value]);ti();$('i_msg').textContent='Ditambahkan.';};ti();
+$('i_dl').onclick=()=>download('catatan_iterasi.csv','﻿'+[['langkah','prompt','hasil','masalah_perbaikan'],...IT].map(r=>r.map(q).join(',')).join('\n'),'text/csv');
+// 5
+const QZ=[['function linkWA(namaMenu) {\n  const teks = "Halo, saya mau pesan " + namaMenu;\n  return "https://wa.me/" + NOMOR_WA + "?text=" + encodeURIComponent(teks);\n}','Apa fungsi encodeURIComponent di sini?',['Mengenkripsi nomor WhatsApp','Mengubah spasi dan tanda baca agar aman di dalam URL','Mengirim pesan otomatis tanpa dibuka'],1],
+['.grid{grid-template-columns:repeat(2,1fr)}\n@media (min-width:768px){\n  .grid{grid-template-columns:repeat(3,1fr)}\n}','Berapa kolom menu di HP lebar 360 px?',['1','2','3'],1],
+['@media (prefers-reduced-motion:reduce){\n  *{transition:none!important}\n}','Kapan aturan ini aktif?',['Saat layar kecil','Saat pengguna memilih gerak minimal di pengaturan perangkat','Saat internet lambat'],1],
+['<img src="assets/img/kue.webp" alt="Kotak kue kering" loading="lazy">','Apa manfaat loading="lazy"?',['Gambar dimuat saat mendekati layar sehingga halaman awal lebih cepat','Gambar menjadi lebih tajam','Gambar tidak bisa disimpan pengunjung'],0]];
+$('q_box').innerHTML=QZ.map((z,i)=>'<div style="margin-bottom:14px"><pre class="p">'+esc(z[0])+'</pre><b>'+(i+1)+'. '+z[1]+'</b><div class="row" style="margin-top:6px">'+z[2].map((o,j)=>'<button class="alt qb" data-q="'+i+'" data-o="'+j+'">'+esc(o)+'</button>').join('')+'</div><div class="note" id="qf'+i+'"></div></div>').join('');
+const JW={};
+document.querySelectorAll('.qb').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,o=+b.dataset.o;JW[i]=o===QZ[i][3];document.querySelectorAll('.qb[data-q="'+i+'"]').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ $('qf'+i).innerHTML=JW[i]?'<span class="ok">Benar.</span>':'<span class="bad">Belum tepat, coba baca kodenya lagi.</span>';$('q_skor').textContent='Skor: '+Object.values(JW).filter(Boolean).length+' / '+QZ.length;});
+$('q_skor').textContent='Skor: 0 / '+QZ.length;
+
+</script>
+</body></html>

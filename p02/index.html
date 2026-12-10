@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Micro-interaction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hijau:#007A38; --hijau-muda:#DBF1E0; --kartu:#EEF8F1; --emas:#F2B705; --teks:#1F2933; --abu:#5B6B77; --putih:#FFFFFF;
+  --speed:1; /* pengali kecepatan global, diatur slider */
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--putih);color:var(--teks);font:17px/1.55 Inter,system-ui,sans-serif}
+header{background:var(--hijau);color:var(--putih);padding:32px 16px 28px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+.label{font:700 13px Poppins,sans-serif;letter-spacing:.18em;color:var(--emas)}
+h1{font:700 clamp(28px,4vw,40px)/1.15 Poppins,sans-serif;margin:6px 0 8px}
+h2{font:700 26px/1.2 Poppins,sans-serif;color:var(--hijau);margin:0 0 6px}
+h3{font:600 18px/1.3 Poppins,sans-serif;margin:0 0 6px}
+header p{margin:0;color:var(--hijau-muda);max-width:720px}
+section{padding:36px 0;border-bottom:1px solid #E3ECE6}
+section:last-of-type{border-bottom:0}
+.lead{color:var(--abu);margin:0 0 20px;max-width:760px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.kartu{background:var(--kartu);border-radius:16px;padding:20px}
+.prinsip{display:inline-block;background:var(--putih);color:var(--hijau);font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;margin:2px 4px 8px 0}
+button{font:600 15px Inter,sans-serif;cursor:pointer}
+.btn-kecil{border:2px solid var(--hijau);background:var(--putih);color:var(--hijau);border-radius:10px;padding:7px 12px;margin:3px 4px 3px 0}
+.btn-kecil.aktif{background:var(--hijau);color:var(--putih)}
+.btn-kecil:focus-visible,.btn-pesan:focus-visible,.suka:focus-visible{outline:3px solid var(--emas);outline-offset:3px}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--hijau);font-weight:600}
+pre{background:var(--teks);color:#E8EEF2;border-radius:12px;padding:14px;overflow:auto;font:13.5px/1.5 "JetBrains Mono",Consolas,monospace;margin:8px 0 0}
+pre .k{color:var(--emas)} pre .c{color:#8FD3A8}
+
+/* ---------- 1. Playground easing ---------- */
+.playground{display:grid;grid-template-columns:minmax(260px,320px) 1fr;gap:22px}
+@media (max-width:760px){.playground{grid-template-columns:1fr}}
+canvas{width:100%;max-width:300px;aspect-ratio:1;background:var(--putih);border-radius:12px;display:block}
+.slider{display:grid;grid-template-columns:90px 1fr 54px;align-items:center;gap:8px;font-size:14px;margin:6px 0}
+.slider input{width:100%;accent-color:var(--hijau)}
+.lintasan{position:relative;height:96px;background:var(--putih);border-radius:12px;margin:12px 0 6px;overflow:hidden}
+.jejak{position:absolute;top:58px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#C9D4CD}
+.bola{position:absolute;top:22px;left:24px;width:44px;height:44px;border-radius:50%;background:var(--emas);
+  transform:translateX(0);transition-property:transform}
+.kodebaris{font:14px Consolas,monospace;background:var(--putih);border-radius:10px;padding:10px 12px;word-break:break-all}
+
+/* ---------- 2. Galeri micro-interaction ---------- */
+.panggung{height:150px;display:grid;place-items:center;background:var(--putih);border-radius:12px;margin-bottom:10px;position:relative;overflow:hidden}
+/* a. Tombol Pesan */
+.btn-pesan{background:var(--hijau);color:var(--putih);border:0;border-radius:999px;padding:14px 30px;font-size:17px;
+  box-shadow:0 2px 0 rgba(0,0,0,.08);
+  transition:transform calc(180ms*var(--speed)) cubic-bezier(.34,1.56,.64,1), box-shadow calc(180ms*var(--speed)) ease-out}
+.btn-pesan:hover{transform:translateY(-3px);box-shadow:0 10px 18px rgba(0,0,0,.18)}
+.btn-pesan:active{transform:scale(.94);box-shadow:0 2px 4px rgba(0,0,0,.18)}
+/* b. Card menu muncul */
+.menu{display:flex;gap:8px}
+.menu div{width:54px;height:70px;border-radius:12px;background:var(--hijau-muda);display:grid;place-items:center;font-size:24px;
+  animation:muncul calc(450ms*var(--speed)) cubic-bezier(.2,.8,.2,1) both}
+.menu div:nth-child(2){animation-delay:calc(90ms*var(--speed))}
+.menu div:nth-child(3){animation-delay:calc(180ms*var(--speed))}
+@keyframes muncul{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+/* c. Loading */
+.loading{display:flex;gap:9px}
+.loading span{width:14px;height:14px;border-radius:50%;background:var(--hijau);animation:denyut calc(900ms*var(--speed)) ease-in-out infinite}
+.loading span:nth-child(2){animation-delay:calc(150ms*var(--speed))}
+.loading span:nth-child(3){animation-delay:calc(300ms*var(--speed))}
+@keyframes denyut{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1.15);opacity:1}}
+/* d. Tombol like */
+.suka{border:0;background:none;font-size:46px;line-height:1;color:#C9D4CD;transition:color calc(150ms*var(--speed))}
+.suka.on{color:#E0245E;animation:pop calc(420ms*var(--speed)) cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{0%{transform:scale(1)}30%{transform:scale(.8)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+
+/* ---------- 3. Perbandingan durasi ---------- */
+.banding .btn-pesan.d80{transition-duration:80ms}
+.banding .btn-pesan.d200{transition-duration:200ms}
+.banding .btn-pesan.d900{transition-duration:900ms}
+.kontrol-global{display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:var(--kartu);border-radius:14px;padding:14px 18px;margin-bottom:18px}
+.kontrol-global label{display:flex;gap:10px;align-items:center}
+
+/* Reduce motion: meniru prefers-reduced-motion */
+.kurangi-gerak *, .kurangi-gerak *::before, .kurangi-gerak *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+footer{background:var(--teks);color:#B8C2CC;font-size:14px;padding:18px 0;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="label">PERTEMUAN 2 · PEMROGRAMAN MULTIMEDIA 2</div>
+    <h1>Lab Micro-interaction</h1>
+    <p>Prinsip animasi yang sama dengan mata kuliah Animasi, kini ditulis sebagai angka: durasi, delay, dan kurva easing. Ubah angkanya, rasakan bedanya.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="playground">
+    <h2>1. Easing Playground</h2>
+    <p class="lead">Kurva cubic-bezier menentukan percepatan gerak. Titik abu-abu adalah posisi bola tiap selang waktu yang sama, persis spacing chart: rapat = lambat, renggang = cepat.</p>
+    <div class="playground">
+      <div class="kartu">
+        <canvas id="kurva" width="600" height="600" aria-label="Grafik kurva easing"></canvas>
+        <div style="margin-top:10px">
+          <button class="btn-kecil" data-preset="0,0,1,1">Linear</button>
+          <button class="btn-kecil" data-preset=".25,.1,.25,1">Ease</button>
+          <button class="btn-kecil aktif" data-preset="0,0,.2,1">Ease-out</button>
+          <button class="btn-kecil" data-preset=".42,0,.58,1">Ease-in-out</button>
+          <button class="btn-kecil" data-preset=".34,1.56,.64,1">Overshoot</button>
+        </div>
+      </div>
+      <div class="kartu">
+        <div class="slider"><span>Durasi</span><input id="dur" type="range" min="100" max="2000" step="50" value="600"><b id="durV">600</b></div>
+        <div class="slider"><span>x1</span><input id="x1" type="range" min="0" max="1" step="0.01" value="0"><b id="x1V">0</b></div>
+        <div class="slider"><span>y1</span><input id="y1" type="range" min="-0.6" max="1.6" step="0.01" value="0"><b id="y1V">0</b></div>
+        <div class="slider"><span>x2</span><input id="x2" type="range" min="0" max="1" step="0.01" value="0.2"><b id="x2V">0.2</b></div>
+        <div class="slider"><span>y2</span><input id="y2" type="range" min="-0.6" max="1.6" step="0.01" value="1"><b id="y2V">1</b></div>
+        <div class="lintasan" id="lintasan"><div class="bola" id="bola"></div></div>
+        <button class="btn-kecil aktif" id="jalan">Play</button>
+        <p style="margin:12px 0 4px;font-size:14px;color:var(--abu)">Kode CSS-nya:</p>
+        <div class="kodebaris" id="kodeCss"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeri">
+    <h2>2. Galeri Micro-interaction</h2>
+    <p class="lead">Empat pola yang paling sering dipakai di aplikasi. Coba langsung, lalu klik Lihat kode. Semua kode ini bisa diminta dari Gemini, tugas kita mengatur angka dan menjelaskan prinsipnya.</p>
+    <div class="kontrol-global">
+      <label>Speed <input id="speed" type="range" min="0.25" max="4" step="0.25" value="1"> <b id="speedV">×1</b></label>
+      <label><input id="kurangi" type="checkbox"> Reduce motion (prefers-reduced-motion)</label>
+    </div>
+    <div class="grid g4" id="galeriGrid">
+      <div class="kartu">
+        <h3>Tombol Pesan</h3>
+        <span class="prinsip">Squash</span><span class="prinsip">Follow through</span>
+        <div class="panggung"><button class="btn-pesan">Pesan Sekarang</button></div>
+        <p style="font-size:14px;margin:0">Hover lalu klik. Kurva overshoot membuat tombol sedikit melewati posisi lalu kembali.</p>
+        <details><summary>Lihat kode</summary><pre><span class="k">.btn-pesan</span> {
+  transition: transform 180ms
+    cubic-bezier(.34,1.56,.64,1);
+}
+<span class="k">.btn-pesan:hover</span>  { transform: translateY(-3px); }
+<span class="k">.btn-pesan:active</span> { transform: scale(.94); }</pre></details>
+      </div>
+      <div class="kartu">
+        <h3>Card Menu Muncul</h3>
+        <span class="prinsip">Staging</span><span class="prinsip">Ease-out</span>
+        <div class="panggung"><div class="menu" id="menu"><div>☕</div><div>🥐</div><div>🍵</div></div></div>
+        <button class="btn-kecil" id="ulangMenu">Replay</button>
+        <details><summary>Lihat kode</summary><pre><span class="k">@keyframes muncul</span> {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+<span class="k">.menu div</span> { animation: muncul 450ms ease-out both; }
+<span class="c">/* card ke-2 dan ke-3 diberi delay 90 dan 180 ms */</span></pre></details>
+      </div>
+      <div class="kartu">
+        <h3>Indikator Loading</h3>
+        <span class="prinsip">Timing</span><span class="prinsip">Overlapping action</span>
+        <div class="panggung"><div class="loading" aria-label="Memuat"><span></span><span></span><span></span></div></div>
+        <p style="font-size:14px;margin:0">Tiga titik yang sama, delay berbeda, menciptakan gelombang.</p>
+        <details><summary>Lihat kode</summary><pre><span class="k">@keyframes denyut</span> {
+  0%, 80%, 100% { transform: scale(.6); opacity: .4; }
+  40%           { transform: scale(1.15); opacity: 1; }
+}
+<span class="k">.loading span</span> { animation: denyut 900ms ease-in-out infinite; }
+<span class="c">/* titik 2: delay 150ms, titik 3: delay 300ms */</span></pre></details>
+      </div>
+      <div class="kartu">
+        <h3>Tombol Like</h3>
+        <span class="prinsip">Anticipation</span><span class="prinsip">Exaggeration</span>
+        <div class="panggung"><button class="suka" id="suka" aria-pressed="false" aria-label="Like">♥</button></div>
+        <p style="font-size:14px;margin:0">Mengecil dulu (antisipasi), lalu membesar berlebihan, lalu kembali.</p>
+        <details><summary>Lihat kode</summary><pre><span class="k">@keyframes pop</span> {
+  0% { transform: scale(1); }    30% { transform: scale(.8); }
+  70% { transform: scale(1.25); } 100% { transform: scale(1); }
+}
+<span class="k">.suka.on</span> { animation: pop 420ms cubic-bezier(.34,1.56,.64,1); }</pre></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="banding">
+    <h2>3. Berapa Lama yang Pas?</h2>
+    <p class="lead">Tombol yang sama dengan tiga durasi berbeda. Mana yang terasa responsif, mana yang terasa lamban, dan mana yang hampir tidak terasa?</p>
+    <div class="grid g2 banding" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div class="kartu" style="text-align:center"><h3>80 ms</h3><div class="panggung"><button class="btn-pesan d80">Pesan</button></div><p style="font-size:14px;margin:0">Terlalu cepat, hampir tidak terlihat</p></div>
+      <div class="kartu" style="text-align:center"><h3>200 ms</h3><div class="panggung"><button class="btn-pesan d200">Pesan</button></div><p style="font-size:14px;margin:0">Pas untuk umpan balik tombol</p></div>
+      <div class="kartu" style="text-align:center"><h3>900 ms</h3><div class="panggung"><button class="btn-pesan d900">Pesan</button></div><p style="font-size:14px;margin:0">Terlalu lambat, terasa berat</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Pemrograman Multimedia 2 (BTI318) · Teknik Informatika, Universitas Nahdlatul Ulama Cirebon · File ini bisa jalan offline (kecuali font).</div></footer>
+
+<script>
+// ---------- Kurva cubic-bezier ----------
+const el = id => document.getElementById(id);
+const P = {x1:0,y1:0,x2:.2,y2:1,dur:600};
+function bez(t,a,b){ const u=1-t; return 3*u*u*t*a + 3*u*t*t*b + t*t*t; }
+function yAtX(x){ // cari t yang memberi x, lalu kembalikan y
+  let lo=0, hi=1, t=x;
+  for(let i=0;i<40;i++){ t=(lo+hi)/2; if(bez(t,P.x1,P.x2)<x) lo=t; else hi=t; }
+  return bez(t,P.y1,P.y2);
+}
+function gambarKurva(){
+  const c=el('kurva'), g=c.getContext('2d'), W=c.width, pad=80, s=W-2*pad;
+  const YMIN=-0.6, YMAX=1.6; // ruang vertikal agar titik kendali overshoot tetap terlihat
+  const X=x=>pad+x*s, Y=y=>W-pad-((y-YMIN)/(YMAX-YMIN))*s;
+  g.clearRect(0,0,W,W);
+  g.strokeStyle='#E3ECE6'; g.lineWidth=2; g.strokeRect(X(0),Y(1),s,Y(0)-Y(1));
+  g.fillStyle='#5B6B77'; g.font='26px Inter, sans-serif'; g.fillText('waktu →',X(0.62),Y(0)+40);
+  g.save(); g.translate(X(0)-26,Y(0.2)); g.rotate(-Math.PI/2); g.fillText('posisi →',0,0); g.restore();
+  g.strokeStyle='#C9D4CD'; g.setLineDash([8,8]);
+  g.beginPath(); g.moveTo(X(0),Y(0)); g.lineTo(X(P.x1),Y(P.y1)); g.moveTo(X(1),Y(1)); g.lineTo(X(P.x2),Y(P.y2)); g.stroke(); g.setLineDash([]);
+  g.strokeStyle='#007A38'; g.lineWidth=7; g.beginPath(); g.moveTo(X(0),Y(0));
+  g.bezierCurveTo(X(P.x1),Y(P.y1),X(P.x2),Y(P.y2),X(1),Y(1)); g.stroke();
+  [[P.x1,P.y1],[P.x2,P.y2]].forEach(([x,y])=>{ g.fillStyle='#F2B705'; g.beginPath(); g.arc(X(x),Y(y),14,0,7); g.fill(); });
+}
+function jejak(){
+  const L=el('lintasan'); L.querySelectorAll('.jejak').forEach(n=>n.remove());
+  const w=jarak();
+  for(let i=0;i<=10;i++){ const d=document.createElement('div'); d.className='jejak';
+    d.style.left=(24+22+yAtX(i/10)*w)+'px'; L.appendChild(d); }
+}
+function perbarui(){
+  ['x1','y1','x2','y2'].forEach(k=>{P[k]=parseFloat(el(k).value); el(k+'V').textContent=P[k];});
+  P.dur=parseInt(el('dur').value); el('durV').textContent=P.dur;
+  const f=`cubic-bezier(${P.x1}, ${P.y1}, ${P.x2}, ${P.y2})`;
+  el('kodeCss').textContent=`transition: transform ${P.dur}ms ${f};`;
+  el('bola').style.transitionDuration=P.dur+'ms'; el('bola').style.transitionTimingFunction=f;
+  gambarKurva(); jejak();
+}
+function jarak(){ return (el('lintasan').clientWidth-92)*0.82; }
+let kanan=false;
+el('jalan').onclick=()=>{ const L=el('lintasan'); kanan=!kanan;
+  el('bola').style.transform= kanan ? `translateX(${jarak()}px)` : 'translateX(0)'; };
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{
+  const [a,b2,c,d]=b.dataset.preset.split(',').map(Number);
+  el('x1').value=a; el('y1').value=b2; el('x2').value=c; el('y2').value=d;
+  document.querySelectorAll('[data-preset]').forEach(x=>x.classList.remove('aktif')); b.classList.add('aktif');
+  perbarui(); setTimeout(()=>el('jalan').click(),50);
+});
+['x1','y1','x2','y2','dur'].forEach(k=>el(k).oninput=()=>{document.querySelectorAll('[data-preset]').forEach(x=>x.classList.remove('aktif'));perbarui();});
+window.addEventListener('resize',jejak);
+perbarui();
+
+// ---------- Galeri ----------
+el('ulangMenu').onclick=()=>{ const m=el('menu'); const h=m.innerHTML; m.innerHTML=''; void m.offsetWidth; m.innerHTML=h; };
+el('suka').onclick=e=>{ const b=e.currentTarget; const on=!b.classList.contains('on');
+  b.classList.remove('on'); void b.offsetWidth; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); };
+el('speed').oninput=e=>{ document.documentElement.style.setProperty('--speed',e.target.value); el('speedV').textContent='×'+e.target.value; };
+el('kurangi').onchange=e=>document.body.classList.toggle('kurangi-gerak',e.target.checked);
+</script>
+</body>
+</html>

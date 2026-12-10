@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab PRD dan Style Guide</title><style>
+:root{--g:#007A38;--y:#F2B705;--l:#DBF1E0;--l2:#EEF8F1;--d:#1F2933;--gr:#5B6B77;--r:#B3261E}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--d);background:#fff;line-height:1.5}
+header{background:var(--g);color:#fff;padding:22px 20px}header h1{margin:0;font-family:Poppins,Inter,sans-serif;font-size:26px}header p{margin:4px 0 0;color:var(--l)}
+main{max-width:980px;margin:0 auto;padding:10px 18px 60px}
+h2{font-family:Poppins,Inter,sans-serif;color:var(--g);margin:34px 0 6px;font-size:21px}
+.card{background:var(--l2);border-radius:12px;padding:16px 18px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+label{font-weight:600;font-size:14px}
+button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:14px}
+button.alt{background:#fff;color:var(--g);border:2px solid var(--g)}button.on{background:var(--y);color:var(--d);border-color:var(--y)}
+select,input[type=number],input[type=text],input[type=url],textarea{padding:7px;border:1px solid #b9c8bf;border-radius:8px;font-size:14px;font-family:inherit;background:#fff}
+textarea{width:100%;min-height:80px}
+pre.p{background:#2B3743;color:#fff;padding:14px;border-radius:10px;overflow:auto;font-size:13px;margin:10px 0 0;white-space:pre-wrap;font-family:Consolas,monospace}
+.big{font-family:Poppins,Inter,sans-serif;font-size:24px;font-weight:700;color:var(--g)}
+.note{font-size:13px;color:var(--gr)}
+.ok{color:var(--g);font-weight:700}.bad{color:var(--r);font-weight:700}.warn{color:#9A6B00;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}th,td{border:1px solid #cfe0d4;padding:6px 8px;vertical-align:top;text-align:left}th{background:var(--g);color:#fff}
+.chk label{display:block;font-weight:500;margin:6px 0}
+.pill{display:inline-block;background:var(--y);color:var(--d);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700}
+.bar{height:12px;background:#dfe7e2;border-radius:6px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--g)}
+</style></head><body>
+<header><h1>Lab PRD dan Style Guide</h1><p>Pemrograman Multimedia 2 (BTI318), Pertemuan 10. Berjalan di browser tanpa internet. Pemeriksa kriteria memakai daftar kata samar, bukan penilaian AI.</p></header>
+<main>
+
+<h2>1. Rumah Tanpa Denah: PRD Samar atau Jelas?</h2>
+<p>Bandingkan dua PRD untuk klien yang sama. Bayangkan Anda AI coding agent: dari PRD mana Anda bisa langsung bekerja tanpa menebak?</p>
+<div class="card"><div class="grid">
+<div><span class="pill">PRD samar</span><pre class="p">Website kopi yang modern dan menarik.
+Ada menu, galeri, dan kontak.
+Harus bagus di HP.</pre><p class="note">AI harus menebak: siapa penggunanya, berapa menu, apa itu "bagus", bagaimana memesan.</p></div>
+<div><span class="pill">PRD jelas</span><pre class="p">Masalah: pelanggan baru sulit menemukan menu dan lokasi.
+Tujuan: 30 persen pengunjung menekan Pesan via WhatsApp.
+Pengguna: mahasiswa dan pekerja muda, mayoritas HP.
+Wajib: menu bergambar 2 kolom di HP, tombol Pesan.
+Kriteria: tombol Pesan membuka wa.me berisi nama menu.
+Di luar cakupan: pembayaran online, login.</pre><p class="note">Bisa dikerjakan dan bisa diuji. Inilah yang kita latih hari ini.</p></div>
+</div></div>
+
+<h2>2. Penyusun User Story</h2>
+<p>Format: <b>Sebagai</b> [pengguna], <b>saya ingin</b> [aksi], <b>agar</b> [manfaat]. Tambahkan prioritas dengan MoSCoW: Wajib, Sebaiknya, Bisa, Tidak sekarang.</p>
+<div class="card">
+<div class="grid">
+<label>Sebagai<br><input type="text" id="s_who" value="pembeli baru" style="width:100%"></label>
+<label>Saya ingin<br><input type="text" id="s_what" value="melihat menu dan harga di HP" style="width:100%"></label>
+<label>Agar<br><input type="text" id="s_why" value="bisa memesan lewat WhatsApp tanpa bertanya dulu" style="width:100%"></label>
+<label>Prioritas<br><select id="s_pri"><option>Wajib</option><option>Sebaiknya</option><option>Bisa</option><option>Tidak sekarang</option></select></label>
+</div>
+<div class="row" style="margin-top:10px"><button id="s_add">Tambahkan ke daftar</button><span class="note" id="s_msg"></span></div>
+<table style="margin-top:10px"><thead><tr><th>No</th><th>User story</th><th>Prioritas</th></tr></thead><tbody id="s_list"></tbody></table>
+</div>
+
+<h2>3. Uji Kriteria Penerimaan: Bisa Dicek Ya atau Tidak?</h2>
+<p>Kriteria penerimaan yang baik bisa dijawab <b>ya</b> atau <b>tidak</b> oleh siapa pun. Pemeriksa ini menandai kata-kata samar dan memberi saran. Klik contoh atau ketik sendiri.</p>
+<div class="card">
+<div class="row" id="k_ex"></div>
+<input type="text" id="k_in" style="width:100%;margin-top:10px">
+<div id="k_out" style="margin-top:10px"></div>
+</div>
+
+<h2>4. Style Guide dan Pemeriksa Kontras</h2>
+<p>Style guide adalah turunan style sheet UTS. Pastikan warna teks di atas latar cukup kontras: standar WCAG meminta rasio minimal <b>4,5 : 1</b> untuk teks biasa dan <b>3 : 1</b> untuk teks besar.</p>
+<div class="card">
+<div class="row">
+<label>Warna utama <input type="color" id="c1" value="#3B2A20"></label>
+<label>Warna aksen <input type="color" id="c2" value="#F2B705"></label>
+<label>Latar <input type="color" id="c3" value="#FFFFFF"></label>
+<label>Font judul <select id="f1"><option>Poppins</option><option>Plus Jakarta Sans</option><option>Georgia</option></select></label>
+<label>Font isi <select id="f2"><option>Inter</option><option>Plus Jakarta Sans</option><option>Arial</option></select></label>
+</div>
+<div class="grid" style="margin-top:12px">
+<div id="pv" style="border-radius:12px;padding:16px;border:1px solid #cfe0d4"></div>
+<div><table><thead><tr><th>Pasangan warna</th><th>Rasio</th><th>Teks biasa</th></tr></thead><tbody id="ct"></tbody></table><p class="note">Rasio dihitung dengan rumus luminansi relatif WCAG 2.</p></div>
+</div>
+<pre class="p" id="sg"></pre>
+<div class="row" style="margin-top:10px"><button id="sg_dl">Unduh style_guide.md</button><span class="note" id="sg_msg"></span></div>
+</div>
+
+<h2>5. Penyusun Draf PRD</h2>
+<p>Isi bagian utama, lalu unduh PRD.md. File ini nanti dibaca AI coding agent bersama AGENTS.md di pertemuan 12.</p>
+<div class="card">
+<div class="grid">
+<label>Nama proyek<br><input type="text" id="p_nama" value="Microsite Kedai Kopi Mbah Darmo" style="width:100%"></label>
+<label>Masalah<br><input type="text" id="p_mas" value="Pelanggan baru sulit menemukan menu dan lokasi" style="width:100%"></label>
+<label>Tujuan dan ukuran keberhasilan<br><input type="text" id="p_tuj" value="30 persen pengunjung menekan tombol Pesan via WhatsApp" style="width:100%"></label>
+<label>Pengguna sasaran<br><input type="text" id="p_usr" value="Mahasiswa dan pekerja muda di Cirebon, mayoritas memakai HP" style="width:100%"></label>
+<label>Fitur interaktif<br><input type="text" id="p_int" value="Kuis 'Kopi apa yang cocok untukmu?' dengan 5 pertanyaan" style="width:100%"></label>
+<label>Di luar cakupan<br><input type="text" id="p_out" value="Pembayaran online, login pengguna, admin panel" style="width:100%"></label>
+</div>
+<label style="display:block;margin-top:8px">Kriteria penerimaan (satu per baris)<textarea id="p_kp">Menu tampil dalam card bergambar WebP, 2 kolom di lebar 360 px.
+Tombol Pesan membuka wa.me dengan teks berisi nama menu.
+Setiap gambar memiliki alt text dari metadata_aset.csv.
+Skor Lighthouse Accessibility minimal 90.</textarea></label>
+<pre class="p" id="p_out_md"></pre>
+<div class="row" style="margin-top:10px"><button id="p_dl">Unduh PRD.md</button><span class="note" id="p_msg"></span></div>
+</div>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function copyText(id,msg){const t=$(id).innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{if(msg)$(msg).textContent='Tersalin.';}).catch(()=>{const r=document.createRange();r.selectNodeContents($(id));const s=getSelection();s.removeAllRanges();s.addRange(r);if(msg)$(msg).textContent='Teks terpilih, tekan Ctrl+C.';});}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;a.click();}
+
+// 2
+let ST=[];try{ST=JSON.parse(localStorage.getItem('pm2_st')||'[]');}catch(e){ST=[];}
+if(!ST.length)ST=[['pembeli baru','melihat menu dan harga di HP','bisa memesan lewat WhatsApp tanpa bertanya dulu','Wajib'],['pembeli','menemukan lokasi kedai di peta','bisa datang langsung','Wajib'],['pengunjung','mengikuti kuis rekomendasi kopi','menemukan menu yang cocok','Sebaiknya']];
+function tst(){$('s_list').innerHTML=ST.map((s,i)=>'<tr><td>'+(i+1)+'</td><td>Sebagai '+esc(s[0])+', saya ingin '+esc(s[1])+', agar '+esc(s[2])+'.</td><td>'+esc(s[3])+' <button class="alt" style="padding:2px 8px" onclick="ST.splice('+i+',1);sst();tst()">x</button></td></tr>').join('');}
+function sst(){try{localStorage.setItem('pm2_st',JSON.stringify(ST));}catch(e){}}
+$('s_add').onclick=()=>{ST.push([$('s_who').value,$('s_what').value,$('s_why').value,$('s_pri').value]);sst();tst();$('s_msg').textContent='Ditambahkan ('+ST.length+' story).';};tst();
+// 3
+const SAMAR=[['bagus','apa ukurannya? sebutkan ukuran, warna, atau perilaku yang terlihat'],['menarik','ganti dengan unsur yang terlihat, misalnya foto produk di bagian atas'],['mudah','ukur dengan langkah: maksimal 2 klik atau ketuk'],['cepat','beri angka: termuat kurang dari 3 detik atau skor Performance minimal 80'],['modern','sebutkan gaya konkret di style guide'],['user friendly','pecah menjadi kriteria terukur'],['responsif','sebutkan lebar layar, misalnya 2 kolom di 360 px'],['lengkap','sebutkan isi yang harus ada'],['sesuai','sesuai apa? rujuk dokumen atau angka'],['nyaman','ganti dengan ukuran teks atau jarak sentuh minimal 44 px']];
+const KEX=['Tombol bagus dan mudah ditemukan.','Website cepat dan responsif.','Tombol Pesan membuka wa.me dengan teks berisi nama menu.','Menu tampil 2 kolom pada lebar layar 360 px.','Kuis menampilkan hasil rekomendasi setelah 5 pertanyaan dijawab.'];
+KEX.forEach((t,i)=>{const b=document.createElement('button');b.className='alt'+(i?'':' on');b.textContent='Contoh '+(i+1);b.onclick=()=>{[...$('k_ex').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');$('k_in').value=t;kcek();};$('k_ex').appendChild(b);});
+function kcek(){const t=$('k_in').value.toLowerCase();const f=SAMAR.filter(s=>t.includes(s[0]));const ukur=/\d|wa\.me|klik|ketuk|tampil|membuka|muncul|berisi|menampilkan|alt text|lighthouse/.test(t);
+ let h='';if(!f.length&&ukur)h='<div class="ok">Bisa diuji. Seseorang bisa mengecek ya atau tidak.</div>';else{h='<div class="'+(f.length?'bad':'warn')+'">'+(f.length?'Belum bisa diuji.':'Perlu diperjelas: belum ada perilaku atau angka yang bisa dicek.')+'</div>';if(f.length)h+='<ul>'+f.map(s=>'<li>Kata "<b>'+s[0]+'</b>": '+s[1]+'.</li>').join('')+'</ul>';}
+ $('k_out').innerHTML=h;}
+$('k_in').addEventListener('input',kcek);$('k_in').value=KEX[0];kcek();
+// 4
+function lum(h){const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4));return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];}
+function ratio(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);}
+function sg(){const a=$('c1').value,b=$('c2').value,c=$('c3').value,f1=$('f1').value,f2=$('f2').value;
+ $('pv').style.background=c;$('pv').innerHTML='<div style="font-family:'+f1+',sans-serif;font-weight:700;font-size:22px;color:'+a+'">Kopi Pagi Mbah Darmo</div><p style="font-family:'+f2+',sans-serif;color:'+a+';margin:6px 0 12px">Diseduh dari biji lokal Cirebon setiap pagi.</p><span style="display:inline-block;background:'+b+';color:'+a+';padding:10px 18px;border-radius:10px;font-weight:700;font-family:'+f2+',sans-serif">Pesan via WhatsApp</span>';
+ const P=[['Teks utama di latar',a,c],['Teks utama di tombol aksen',a,b],['Aksen di latar',b,c]];
+ $('ct').innerHTML=P.map(p=>{const r=ratio(p[1],p[2]);return '<tr><td>'+p[0]+'</td><td>'+r.toFixed(2).replace('.',',')+' : 1</td><td class="'+(r>=4.5?'ok':(r>=3?'warn':'bad'))+'">'+(r>=4.5?'Lolos':(r>=3?'Hanya teks besar':'Tidak lolos'))+'</td></tr>';}).join('');
+ $('sg').textContent='# Style Guide\n\n## Warna\n- Utama: '+a.toUpperCase()+'\n- Aksen: '+b.toUpperCase()+'\n- Latar: '+c.toUpperCase()+'\n- Kontras teks utama di latar: '+ratio(a,c).toFixed(2)+' : 1\n\n## Tipografi\n- Judul: '+f1+' Bold, 28 sampai 32 px di HP\n- Isi: '+f2+' Regular, minimal 16 px\n\n## Tombol\n- Latar aksen, teks warna utama, sudut membulat 10 px, tinggi minimal 44 px\n\n## Nada Bahasa\n- Ramah, singkat, menyapa dengan "Anda"\n\n## Gaya Gambar\n- Foto produk WebP dari media kit UTS, latar terang, tanpa teks di dalam gambar';}
+['c1','c2','c3','f1','f2'].forEach(i=>$(i).addEventListener('input',sg));sg();
+$('sg_dl').onclick=()=>{download('style_guide.md',$('sg').textContent);$('sg_msg').textContent='Terunduh.';};
+// 5
+function prd(){const kp=$('p_kp').value.split('\n').filter(x=>x.trim()).map(x=>'- [ ] '+x.trim()).join('\n');
+ const us=ST.map(s=>'- ('+s[3]+') Sebagai '+s[0]+', saya ingin '+s[1]+', agar '+s[2]+'.').join('\n');
+ $('p_out_md').textContent='# PRD: '+$('p_nama').value+'\n\n## 1. Masalah\n'+$('p_mas').value+'.\n\n## 2. Tujuan dan Ukuran Keberhasilan\n'+$('p_tuj').value+'.\n\n## 3. Pengguna Sasaran\n'+$('p_usr').value+'.\n\n## 4. User Story\n'+us+'\n\n## 5. Fitur Interaktif\n'+$('p_int').value+'.\n\n## 6. Kriteria Penerimaan\n'+kp+'\n\n## 7. Konten dan Aset\n- Foto WebP, narasi, video, dan metadata_aset.csv dari media kit UTS.\n\n## 8. Batasan Teknis\n- HTML, CSS, JavaScript murni; ikuti AGENTS.md dan style_guide.md.\n\n## 9. Di Luar Cakupan\n'+$('p_out').value+'.';}
+document.querySelectorAll('#p_nama,#p_mas,#p_tuj,#p_usr,#p_int,#p_out,#p_kp').forEach(e=>e.addEventListener('input',prd));$('s_add').addEventListener('click',prd);prd();
+$('p_dl').onclick=()=>{download('PRD.md',$('p_out_md').textContent);$('p_msg').textContent='PRD.md terunduh.';};
+
+</script>
+</body></html>

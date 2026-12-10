@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Review Kode dan Lighthouse</title><style>
+:root{--g:#007A38;--y:#F2B705;--l:#DBF1E0;--l2:#EEF8F1;--d:#1F2933;--gr:#5B6B77;--r:#B3261E}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--d);background:#fff;line-height:1.5}
+header{background:var(--g);color:#fff;padding:22px 20px}header h1{margin:0;font-family:Poppins,Inter,sans-serif;font-size:26px}header p{margin:4px 0 0;color:var(--l)}
+main{max-width:980px;margin:0 auto;padding:10px 18px 60px}
+h2{font-family:Poppins,Inter,sans-serif;color:var(--g);margin:34px 0 6px;font-size:21px}
+.card{background:var(--l2);border-radius:12px;padding:16px 18px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+label{font-weight:600;font-size:14px}
+button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:14px}
+button.alt{background:#fff;color:var(--g);border:2px solid var(--g)}button.on{background:var(--y);color:var(--d);border-color:var(--y)}
+select,input[type=number],input[type=text],input[type=url],textarea{padding:7px;border:1px solid #b9c8bf;border-radius:8px;font-size:14px;font-family:inherit;background:#fff}
+textarea{width:100%;min-height:80px}
+pre.p{background:#2B3743;color:#fff;padding:14px;border-radius:10px;overflow:auto;font-size:13px;margin:10px 0 0;white-space:pre-wrap;font-family:Consolas,monospace}
+.big{font-family:Poppins,Inter,sans-serif;font-size:24px;font-weight:700;color:var(--g)}
+.note{font-size:13px;color:var(--gr)}
+.ok{color:var(--g);font-weight:700}.bad{color:var(--r);font-weight:700}.warn{color:#9A6B00;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;background:#fff}th,td{border:1px solid #cfe0d4;padding:6px 8px;vertical-align:top;text-align:left}th{background:var(--g);color:#fff}
+.chk label{display:block;font-weight:500;margin:6px 0}
+.pill{display:inline-block;background:var(--y);color:var(--d);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700}
+.bar{height:12px;background:#dfe7e2;border-radius:6px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--g)}
+</style></head><body>
+<header><h1>Lab Review Kode dan Lighthouse</h1><p>Pemrograman Multimedia 2 (BTI318), Pertemuan 13. Berjalan di browser tanpa internet. Optimasi gambar diproses di browser Anda, tidak di-upload ke mana pun.</p></header>
+<main>
+
+<h2>1. Pemeriksa Kode Cepat</h2>
+<p>Tempel kode HTML atau JavaScript hasil AI. Pemeriksa mencari pola masalah yang sering muncul. Ini pemeriksaan pola teks, bukan pengganti membaca kode dan Lighthouse.</p>
+<div class="card">
+<textarea id="k_in" style="min-height:200px;font-family:Consolas,monospace;font-size:12px"></textarea>
+<div class="row" style="margin-top:8px"><button id="k_go">Periksa</button><span class="note" id="k_n"></span></div>
+<table style="margin-top:10px"><thead><tr><th>Kategori</th><th>Temuan</th><th>Saran</th></tr></thead><tbody id="k_out"></tbody></table>
+</div>
+
+<h2>2. Checklist Code Review</h2>
+<p>Isi checklist untuk kode hasil AI. Setiap butir yang <b>tidak</b> dicentang otomatis masuk tabel temuan. Lengkapi lokasi dan perbaikannya, lalu unduh CSV untuk Tugas T6.</p>
+<div class="card chk" id="c_box"></div>
+<div class="card">
+<table><thead><tr><th>No</th><th>Kategori</th><th>Temuan</th><th>Lokasi</th><th>Perbaikan</th><th>Status</th></tr></thead><tbody id="c_tab"></tbody></table>
+<div class="row" style="margin-top:10px"><button id="c_dl">Unduh CSV</button><span class="note" id="c_msg"></span></div>
+</div>
+
+<h2>3. Optimasi Gambar di Browser</h2>
+<p>Upload foto besar. Lab mengubahnya menjadi WebP dengan lebar maksimal pilihan Anda, langsung di browser tanpa upload ke server. Bandingkan ukurannya, lalu unduh.</p>
+<div class="card">
+<div class="row">
+<input type="file" id="o_file" accept="image/*" multiple>
+<label>Lebar maksimal <select id="o_w"><option>480</option><option selected>800</option><option>1200</option></select> px</label>
+<label>Kualitas <input type="range" id="o_q" min="40" max="95" value="78"> <span id="o_qv"></span></label>
+</div>
+<table style="margin-top:10px"><thead><tr><th>File</th><th>Ukuran asli</th><th>Dimensi asli</th><th>WebP</th><th>Hemat</th><th>Unduh</th></tr></thead><tbody id="o_tab"><tr><td colspan="6" class="note">Belum ada file. Coba foto dari HP atau dari folder Microsite Latihan Review.</td></tr></tbody></table>
+</div>
+
+<h2>4. Pencatat Skor Lighthouse</h2>
+<p>Jalankan Lighthouse di Chrome (klik kanan, Inspect, tab Lighthouse, Mobile, Analyze page load). Catat skor sebelum dan sesudah perbaikan.</p>
+<div class="card">
+<table><thead><tr><th>Kategori</th><th>Sebelum</th><th>Sesudah</th><th>Perubahan</th></tr></thead><tbody id="s_tab"></tbody></table>
+<div class="row" style="margin-top:10px"><button id="s_dl">Unduh CSV</button><span class="note">Contoh angka: hasil uji Microsite Latihan Review dan Template Starter di mode mobile.</span></div>
+</div>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function copyText(id,msg){const t=$(id).innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{if(msg)$(msg).textContent='Tersalin.';}).catch(()=>{const r=document.createRange();r.selectNodeContents($(id));const s=getSelection();s.removeAllRanges();s.addRange(r);if(msg)$(msg).textContent='Teks terpilih, tekan Ctrl+C.';});}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;a.click();}
+
+const SNIP="// Kunci API (CONTOH KESALAHAN: jangan pernah menaruh kunci di kode)\nconst GEMINI_KEY = \"AIzaSy-CONTOH-KUNCI-PALSU-JANGAN-DITIRU\";\n\n// Nomor WhatsApp klien (ganti dengan nomor asli setelah ada izin klien)\nconst NOMOR_WA = \"6281200000000\";\n\n// Daftar menu. Alt text diambil dari metadata_aset.csv hasil Gemini API (pertemuan 7), sudah diperiksa manusia.\nconst MENU = [\n  { nama: \"Kopi Susu Gula Aren\", harga: \"Rp18.000\", foto: \"assets/img/kopi-susu.jpg\", alt: \"Segelas kopi susu dengan gula aren di atas meja kayu\" },\n  { nama: \"Kopi Hitam Tubruk\", harga: \"Rp12.000\", foto: \"assets/img/kopi-hitam.jpg\", alt: \"\" },\n  { nama: \"Teh Botol Sereh\", harga: \"Rp10.000\", foto: \"assets/img/teh-botol.jpg\", alt: \"Botol teh dingin dengan label di latar polos\" },\n  { nama: \"Sirup Kawista\", harga: \"Rp15.000\", foto: \"assets/img/sirup.jpg\", alt: \"Botol sirup kawista khas Cirebon\" },\n  { nama: \"Kue Kering\", harga: \"Rp25.000\", foto: \"assets/img/kue.jpg\", alt: \"Kotak kue kering tertutup rapi\" },\n  { nama: \"Paket Oleh-oleh\", harga: \"Rp60.000\", foto: \"assets/img/oleh-oleh.jpg\", alt: \"Kotak oleh-oleh Cirebon dengan pita\" }\n];\n\n\n<h1>Kopi Pagi</h1>\n<h4>Menu Favorit</h4>\n<img src=\"assets/img/kopi-hitam.jpg\" alt=\"\">\n<p>Lorem ipsum dolor sit amet, alamat menyusul.</p>";
+// 1
+const RULES=[
+ ['Keamanan',/AIza[0-9A-Za-z_\-]{10,}|sk-[A-Za-z0-9]{10,}|api[_-]?key\s*[:=]\s*["'][^"']{8,}/i,'Ada pola kunci API di kode','Hapus dari kode. Situs statis tidak boleh memuat kunci. Bila sempat terunggah, hapus kunci dan buat yang baru.'],
+ ['Aksesibilitas',/<img(?![^>]*\balt=)[^>]*>/i,'Ada gambar tanpa atribut alt','Tambahkan alt deskriptif dari metadata_aset.csv.'],
+ ['Aksesibilitas',/<img[^>]*alt=""[^>]*>|alt:\s*""/i,'Ada alt kosong','Alt kosong hanya untuk gambar dekoratif. Foto produk perlu alt deskriptif.'],
+ ['Performa',/<img(?![^>]*loading=)[^>]*>/i,'Ada gambar tanpa loading="lazy"','Tambahkan loading="lazy" untuk gambar di bawah layar.'],
+ ['Performa',/<img(?![^>]*\bwidth=)[^>]*>/i,'Ada gambar tanpa width dan height','Tulis width dan height agar tata letak tidak bergeser.'],
+ ['Performa',/\.(png|jpe?g)["']/i,'Gambar masih PNG atau JPG','Ubah ke WebP dan sesuaikan lebar (bagian 3 Lab ini).'],
+ ['Kesesuaian PRD',/lorem ipsum/i,'Ada teks contoh Lorem ipsum','Ganti dengan isi asli dari klien.'],
+ ['Etika',/(rating|ulasan|review|testimoni)[^\n<]{0,40}\d/i,'Ada angka rating atau ulasan','Pastikan data nyata dari klien. Bila tidak, hapus.'],
+ ['Kerapian',/console\.log\(/,'Masih ada console.log','Hapus sebelum deploy.'],
+ ['Aksesibilitas',/<h1[\s\S]*?<h[3-6]/i,'Urutan heading mungkin melompat','Pakai h1, lalu h2, lalu h3 secara berurutan.']];
+function kcek(){const t=$('k_in').value;const f=RULES.filter(r=>r[1].test(t));const fn=(t.match(/function\s+(\w+)/g)||[]).map(x=>x.split(/\s+/)[1]).filter(n=>(t.match(new RegExp('\\b'+n+'\\b','g'))||[]).length===1);
+ const rows=f.map(r=>[r[0],r[2],r[3]]);fn.forEach(n=>rows.push(['Kerapian','Fungsi '+n+' tidak pernah dipanggil','Hapus bila memang tidak dipakai.']));
+ $('k_out').innerHTML=rows.length?rows.map(r=>'<tr><td><span class="pill">'+r[0]+'</span></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join(''):'<tr><td colspan="3" class="ok">Tidak ada pola masalah yang terdeteksi. Tetap baca kodenya dan jalankan Lighthouse.</td></tr>';
+ $('k_n').textContent=rows.length+' temuan';}
+$('k_in').value=SNIP;$('k_go').onclick=kcek;kcek();
+// 2
+const CK=[['Kesesuaian PRD','Semua fitur Wajib di PRD sudah ada'],['Kesesuaian PRD','Tidak ada fitur di luar cakupan PRD'],['Kesesuaian PRD','Tidak ada teks contoh (Lorem ipsum) atau data palsu'],
+['Kerapian','Tidak ada kode atau fungsi yang tidak dipakai'],['Keamanan','Tidak ada kunci API, password, atau data pribadi di kode'],['Aksesibilitas','Semua gambar punya alt deskriptif'],
+['Aksesibilitas','Kontras teks cukup dan tombol minimal 44 px'],['Aksesibilitas','Urutan heading benar (h1, h2, h3)'],['Performa','Gambar WebP, ukuran sesuai tampilan, loading lazy'],
+['Performa','Video tidak autoplay bersuara dan sudah dikompresi'],['Pemahaman','Saya bisa menjelaskan setiap fungsi tanpa bertanya ke AI']];
+$('c_box').innerHTML=CK.map((c,i)=>'<label><input type="checkbox" class="cc" data-i="'+i+'"> <span class="pill">'+c[0]+'</span> '+c[1]+'</label>').join('');
+const LOK={};const PER={};
+function ctab(){const un=[...document.querySelectorAll('.cc')].filter(x=>!x.checked).map(x=>+x.dataset.i);
+ $('c_tab').innerHTML=un.map((i,k)=>'<tr><td>'+(k+1)+'</td><td>'+CK[i][0]+'</td><td>'+CK[i][1].replace(/^Semua |^Tidak ada /,'Belum: ')+'</td><td contenteditable data-l="'+i+'" style="background:#fffbea">'+esc(LOK[i]||'')+'</td><td contenteditable data-p="'+i+'" style="background:#fffbea">'+esc(PER[i]||'')+'</td><td><select><option>belum</option><option>diperbaiki</option></select></td></tr>').join('')||'<tr><td colspan="6" class="ok">Semua butir terpenuhi.</td></tr>';}
+$('c_tab').addEventListener('input',e=>{if(e.target.dataset.l)LOK[e.target.dataset.l]=e.target.innerText;if(e.target.dataset.p)PER[e.target.dataset.p]=e.target.innerText;});
+document.querySelectorAll('.cc').forEach(c=>c.addEventListener('change',ctab));[0,1,7].forEach(i=>document.querySelectorAll('.cc')[i].checked=true);
+LOK[4]='js/script.js baris 2';PER[4]='Hapus GEMINI_KEY';LOK[5]='js/script.js, Kopi Hitam';PER[5]='Isi alt dari metadata_aset.csv';ctab();
+const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+$('c_dl').onclick=()=>{const rows=[['no','kategori','temuan','lokasi','perbaikan','status']];$('c_tab').querySelectorAll('tr').forEach(tr=>{const t=tr.children;if(t.length<6)return;rows.push([t[0].innerText,t[1].innerText,t[2].innerText,t[3].innerText,t[4].innerText,t[5].querySelector('select').value]);});
+ download('temuan_review.csv','﻿'+rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv');$('c_msg').textContent='CSV terunduh.';};
+// 3
+function kb(n){return n>1048576?(n/1048576).toFixed(2).replace('.',',')+' MB':Math.round(n/1024)+' KB';}
+$('o_qv').textContent=$('o_q').value;$('o_q').oninput=()=>$('o_qv').textContent=$('o_q').value;
+$('o_file').onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;$('o_tab').innerHTML='';
+ for(const f of fs){const url=URL.createObjectURL(f);const im=new Image();await new Promise(r=>{im.onload=r;im.src=url;});
+  const mw=+$('o_w').value,s=Math.min(1,mw/im.naturalWidth),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/webp',$('o_q').value/100));const nm=f.name.replace(/\.[^.]+$/,'')+'.webp';
+  const tr=document.createElement('tr');tr.innerHTML='<td>'+esc(f.name)+'</td><td>'+kb(f.size)+'</td><td>'+im.naturalWidth+' x '+im.naturalHeight+'</td><td>'+kb(blob.size)+' ('+c.width+' x '+c.height+')</td><td class="ok">'+Math.max(0,Math.round((1-blob.size/f.size)*100))+'%</td><td></td>';
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;a.textContent='Unduh';tr.lastChild.appendChild(a);$('o_tab').appendChild(tr);}};
+// 4
+const SK=[['Performance',56,100],['Accessibility',92,100],['Best Practices',96,96],['SEO',91,100]];
+function bar(v){const c=v>=90?'#0CCE6B':(v>=50?'#FFA400':'#FF4E42');return '<div class="row"><input type="number" min="0" max="100" value="'+v+'" style="width:64px"><div style="flex:1;min-width:80px" class="bar"><i style="width:'+v+'%;background:'+c+'"></i></div></div>';}
+function stab(){$('s_tab').innerHTML=SK.map((s,i)=>'<tr data-i="'+i+'"><td>'+s[0]+'</td><td>'+bar(s[1])+'</td><td>'+bar(s[2])+'</td><td class="'+(s[2]-s[1]>0?'ok':'note')+'">'+(s[2]-s[1]>0?'+':'')+(s[2]-s[1])+'</td></tr>').join('');
+ $('s_tab').querySelectorAll('input').forEach((inp,k)=>inp.onchange=()=>{const i=Math.floor(k/2);SK[i][1+k%2]=Math.max(0,Math.min(100,+inp.value));stab();});}
+stab();
+$('s_dl').onclick=()=>download('skor_lighthouse.csv','﻿'+[['kategori','sebelum','sesudah'],...SK].map(r=>r.map(q).join(',')).join('\n'),'text/csv');
+
+</script>
+</body></html>
